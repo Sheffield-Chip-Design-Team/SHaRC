@@ -13,7 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
+<link rel="stylesheet" href="assets/css/style.css?v=2026-12-18">
 </head>
 <body>
 
@@ -59,6 +60,7 @@
   <div class="hero__pin">
   <div class="hero__inner">
     <div class="hero__copy reveal">
+      <a class="hero__news" href="#award"><span class="mono">★ Award</span> James Ashie Kotey named UKESF Scholar of the Year →</a>
       <p class="kicker mono">University of Sheffield · Student-led</p>
       <h1>Students who tape out <span class="grad">real silicon</span>.</h1>
       <p class="hero__sub">
@@ -153,6 +155,29 @@
     <div class="stat"><span class="stat__n" data-count="37">0</span><span class="stat__l">members across 4 project teams</span></div>
     <div class="stat"><span class="stat__n" data-count="7">0</span><span class="stat__l">industry partners engaged</span></div>
   </div>
+  </div>
+</section>
+
+<!-- ============ AWARD SPOTLIGHT ============ -->
+<section class="section section--award" id="award" aria-labelledby="award-title">
+  <div class="award reveal">
+    <figure class="photo award__photo">
+      <img src="assets/img/photos/community/2026-12-ukesf-scholar-of-the-year-800.webp"
+           srcset="assets/img/photos/community/2026-12-ukesf-scholar-of-the-year-800.webp 800w, assets/img/photos/community/2026-12-ukesf-scholar-of-the-year.webp 1600w"
+           sizes="(max-width: 980px) 100vw, 680px" width="800" height="533" decoding="async"
+           alt="James Ashie Kotey holding the UKESF Scholar of the Year award on stage at the TechWorks Gala, beside fellow winner Tara Mulhall and two presenters">
+      <figcaption class="mono">TechWorks Gala, London · Dec 2026</figcaption>
+    </figure>
+    <div class="award__copy">
+      <p class="kicker mono">// award · December 2026</p>
+      <h2 id="award-title"><span class="award__name">James Ashie Kotey</span> is a UKESF Scholar of the Year</h2>
+      <p>SHaRC's co-founder and lead has been named one of the UK Electronics Skills Foundation's
+      Scholars of the Year, presented at the TechWorks UKSIA Gala Dinner &amp; Awards in London,
+      alongside fellow winner Tara Mulhall.</p>
+      <p>It recognises his achievements at the University of Sheffield and EnSilica, and the same
+      initiative, support for others and drive to turn ideas into reality that helped build SHaRC.</p>
+      <a class="btn btn--ghost" href="https://www.linkedin.com/company/sharc-sheffield" rel="noopener">Read the announcement on LinkedIn →</a>
+    </div>
   </div>
 </section>
 
@@ -602,17 +627,12 @@
     <h2>Things we've actually done</h2>
   </div>
   <ol class="timeline">
-    <li class="timeline__item timeline__item--photo reveal">
+    <li class="timeline__item timeline__item--award reveal">
       <span class="timeline__badge mono">★</span>
       <div><h3>UKESF Scholar of the Year, December 2026</h3>
       <p>SHaRC co-founder and lead James Ashie Kotey was named one of the UK Electronics Skills
-      Foundation's Scholars of the Year at the TechWorks UKSIA Gala Dinner &amp; Awards in London,
-      recognised alongside fellow winner Tara Mulhall.</p></div>
-      <figure class="photo timeline__photo">
-        <img src="assets/img/photos/community/2026-12-ukesf-scholar-of-the-year-800.webp" width="800" height="533" loading="lazy" decoding="async"
-             alt="James Ashie Kotey holding the UKESF Scholar of the Year award on stage at the TechWorks Gala, beside fellow winner Tara Mulhall and two presenters">
-        <figcaption class="mono">TechWorks Gala, London · Dec 2026</figcaption>
-      </figure>
+      Foundation's Scholars of the Year at the TechWorks UKSIA Gala Dinner &amp; Awards in London.
+      <a href="#award">See the award ↑</a></p></div>
     </li>
     <li class="timeline__item reveal">
       <span class="timeline__badge mono">Si</span>
@@ -956,6 +976,6 @@
   <p class="footer__fine mono">© <span id="year"></span> SHaRC · built by students who'd rather be writing Verilog</p>
 </footer>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=2026-12-18" defer></script>
 </body>
 </html>
