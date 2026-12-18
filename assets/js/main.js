@@ -104,6 +104,16 @@
     explode();
   }
 
+  /* ----- pause looping animations in blocks that are off-screen ----- */
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var idle = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle("is-idle", !entry.isIntersecting);
+      });
+    }, { rootMargin: "200px 0px" });
+    document.querySelectorAll(".hero, .section, .strip").forEach(function (el) { idle.observe(el); });
+  }
+
   /* ----- photo strip: clone the set so the scroll loops seamlessly ----- */
   var track = document.querySelector(".strip__track");
   if (track && !reduceMotion) {
