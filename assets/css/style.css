@@ -20,12 +20,9 @@
 }
 
 * { box-sizing: border-box; }
-html {
-  scroll-behavior: smooth;
-  /* gentle section snapping: settles nearby section starts into place
-     without trapping the scroll on long sections */
-  scroll-snap-type: y proximity;
-}
+/* no scroll snapping: it fought free scrolling and pulled the page back up
+   from the footer to the last section start */
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--navy);
@@ -177,8 +174,7 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .section {
   padding: 5.5rem clamp(1rem, 4vw, 2.6rem);
   position: relative; isolation: isolate; overflow: clip;
-  /* anchor links and snap stops settle just below the fixed nav */
-  scroll-snap-align: start;
+  /* nav anchor links land just below the fixed nav */
   scroll-margin-top: 4.2rem;
 }
 /* ambient circuit traces: fixed-height strips pinned inside the section's
@@ -188,9 +184,6 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .bg-traces {
   position: absolute; left: 0; right: 0; height: 90px;
   pointer-events: none; z-index: -1;
-  /* .section > * caps children to the content column; traces must bleed
-     to the viewport edges */
-  max-width: none; margin: 0;
 }
 .bg-traces--top { top: 14px; }
 .bg-traces--bottom { bottom: 14px; }
@@ -200,6 +193,8 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .bg-traces--slow .traces path { animation-duration: 46s; }
 .bg-traces--rev .traces path { animation-direction: reverse; }
 .section > * { max-width: var(--maxw); margin-left: auto; margin-right: auto; }
+/* traces bleed to the viewport edges; must follow and out-rank the cap above */
+.section > .bg-traces { max-width: none; margin: 0; }
 .section--alt { background: linear-gradient(180deg, var(--slate), var(--navy)); }
 .section__head { margin-bottom: 2.6rem; }
 .section__head h2 { max-width: 18em; }
@@ -459,6 +454,9 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .footer__brand strong { color: var(--white); }
 .footer__links { display: flex; gap: 1.6rem; align-items: center; }
 .footer__fine { max-width: var(--maxw); margin: 2rem auto 0; color: var(--muted); font-size: .76rem; }
+
+/* JS marks off-screen blocks idle so their looping animations stop costing frames */
+.is-idle .traces path, .is-idle .route path, .is-idle .strip__track { animation-play-state: paused; }
 
 /* ---------- reveal animations ---------- */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1); }
