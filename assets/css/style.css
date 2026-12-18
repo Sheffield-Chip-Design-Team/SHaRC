@@ -384,19 +384,7 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .card--soon { display: flex; align-items: center; border-style: dashed; border-color: rgba(254,162,58,.55); }
 .card--soon h3 { color: var(--orange); }
 
-/* award: hero announcement pill, spotlight section, highlighted timeline entry */
-.hero__news {
-  display: inline-flex; align-items: center; gap: .65rem; margin-bottom: 1.3rem;
-  padding: .38rem 1rem .38rem .42rem; border: 1px solid rgba(254,162,58,.5); border-radius: 99px;
-  background: rgba(254,162,58,.09); color: var(--white); font-weight: 600; font-size: .95rem;
-  transition: border-color .18s ease, background .18s ease;
-}
-.hero__news span {
-  background: var(--orange); color: #1a1206; border-radius: 99px; padding: .16rem .65rem;
-  font-size: .72rem; font-weight: 700; letter-spacing: .06em; white-space: nowrap; flex: none;
-}
-.hero__news:hover { text-decoration: none; border-color: var(--orange); background: rgba(254,162,58,.16); }
-
+/* award: spotlight section and highlighted timeline entry */
 .section--award { padding-top: 3.5rem; padding-bottom: 1.5rem; }
 .award {
   display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(1.6rem, 3vw, 2.8rem); align-items: center;
@@ -489,7 +477,6 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   .timeline__item { grid-template-columns: 3.2rem 1fr; gap: .9rem; }
   .timeline__badge { width: 3.2rem; height: 3.2rem; font-size: 1rem; }
   .silicon__row { grid-template-columns: 1fr; }
-  .hero__news { font-size: .85rem; }
 }
 
 /* ---------- reduced motion ---------- */
