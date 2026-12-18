@@ -29,6 +29,20 @@
   },
   {
     "category": "community",
+    "date": "2026-12",
+    "date_source": "linkedin post (no exif)",
+    "title": "UKESF Scholar of the Year, TechWorks UKSIA Awards",
+    "alt": "James Ashie Kotey holding the UKESF Scholar of the Year award on stage at the TechWorks UKSIA Gala, beside fellow winner Tara Mulhall and two presenters",
+    "original": "Techworks_Awards_2026_0148-Large.jpg",
+    "src": "community/2026-12-ukesf-scholar-of-the-year.webp",
+    "src_800": "community/2026-12-ukesf-scholar-of-the-year-800.webp",
+    "width": 1600,
+    "height": 1066,
+    "kb": 92,
+    "kb_800": 43
+  },
+  {
+    "category": "community",
     "date": null,
     "date_source": "none (date unknown)",
     "title": "ANCHOR team workshop",
@@ -152,6 +166,34 @@
     "height": 1600,
     "kb": 203,
     "kb_800": 61
+  },
+  {
+    "category": "events",
+    "date": "2026-10-12",
+    "date_source": "user (file date 2026-10-12, no exif)",
+    "title": "Chip Talk #1 social",
+    "alt": "SHaRC members and guests smiling around a long table at the social after the first Chip Talk",
+    "original": "Chip_Talk_1.JPG",
+    "src": "events/2026-10-12-chip-talk-1-social.webp",
+    "src_800": "events/2026-10-12-chip-talk-1-social-800.webp",
+    "width": 1600,
+    "height": 1200,
+    "kb": 198,
+    "kb_800": 81
+  },
+  {
+    "category": "events",
+    "date": "2026-12-09",
+    "date_source": "slide in photo + linkedin (exif says 2026-12-10, likely export time)",
+    "title": "Chip Talk #2 speakers from EnSilica and Arm",
+    "alt": "Three Chip Talk speakers from EnSilica and Arm standing under the 'Chip Talks II, Wed 09 Dec' slide in a Diamond lecture theatre",
+    "original": "Chip_Talk_2.jpg",
+    "src": "events/2026-12-09-chip-talk-2-speakers.webp",
+    "src_800": "events/2026-12-09-chip-talk-2-speakers-800.webp",
+    "width": 1600,
+    "height": 1200,
+    "kb": 128,
+    "kb_800": 50
   },
   {
     "category": "silicon",

@@ -382,6 +382,16 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .road .photo { border: 0; border-radius: 0; }
 .road .photo img { aspect-ratio: 3 / 4; }
 .road .photo figcaption { font-size: .64rem; }
+.road--duo { grid-template-columns: repeat(2, 1fr); }
+.road--duo .photo img { aspect-ratio: 4 / 3; }
+.road--duo .photo figcaption { font-size: .72rem; }
+/* upcoming event: no photo yet, so it reads as an announcement */
+.card--soon { display: flex; align-items: center; border-style: dashed; border-color: rgba(254,162,58,.55); }
+.card--soon h3 { color: var(--orange); }
+
+/* timeline entry with a photo on the right */
+.timeline__item--photo { grid-template-columns: 4.4rem 1fr minmax(0, 300px); align-items: center; }
+.timeline__photo img { aspect-ratio: 3 / 2; }
 
 /* silicon library */
 .library__head { margin-top: 2.6rem; }
@@ -456,6 +466,8 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   .timeline__item { grid-template-columns: 3.2rem 1fr; gap: .9rem; }
   .timeline__badge { width: 3.2rem; height: 3.2rem; font-size: 1rem; }
   .silicon__row { grid-template-columns: 1fr; }
+  .timeline__item--photo { grid-template-columns: 3.2rem 1fr; }
+  .timeline__photo { grid-column: 1 / -1; }
 }
 
 /* ---------- reduced motion ---------- */
