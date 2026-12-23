@@ -20,11 +20,32 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0F1A">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SHaRC",
+  "alternateName": "Sheffield Hardware and Reconfigurable Computing",
+  "url": "https://sheffield-chip-design-team.github.io/SHaRC/",
+  "logo": "https://sheffield-chip-design-team.github.io/SHaRC/assets/img/logos/SHARC_Logo_Dark_Blue.png",
+  "description": "The University of Sheffield's student-led chip design group. Students design, verify and tape out real silicon.",
+  "foundingDate": "2024",
+  "parentOrganization": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Sheffield",
+    "url": "https://www.sheffield.ac.uk"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/sharc-sheffield",
+    "https://www.instagram.com/sharc_sheffield/",
+    "https://github.com/Sheffield-Chip-Design-Team"
+  ]
+}
+</script>
+<!-- fonts are served from this site (assets/fonts), not from Google -->
+<link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
-<link rel="stylesheet" href="assets/css/style.css?v=2026-12-25">
+<link rel="stylesheet" href="assets/css/style.css?v=2026-12-26">
 </head>
 <body>
 
@@ -45,6 +66,10 @@
     <a href="#contact">Contact</a>
     <a class="btn btn--small btn--accent" href="#join">Join us</a>
   </nav>
+  <button class="nav__motion" id="motionToggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations">
+    <svg class="icon-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.6" height="12" rx="1"/><rect x="8.4" y="1" width="3.6" height="12" rx="1"/></svg>
+    <svg class="icon-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 3 1.2z"/></svg>
+  </button>
   <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -334,8 +359,7 @@
     <h2>Six designs. Two foundries. <span class="grad">Real chips.</span></h2>
     <p class="section__lede">Every one of these was designed by students and manufactured on a
     multi-project wafer through <a href="https://tinytapeout.com" target="_blank" rel="noopener">Tiny Tapeout</a>,
-    on the open-source SkyWater SKY130 and GlobalFoundries GF180MCU process design kits.
-    <span class="mono">Click a chip to flip it over.</span></p>
+    on the open-source SkyWater SKY130 and GlobalFoundries GF180MCU process design kits.</p>
   </div>
 
   <div class="silicon reveal">
@@ -357,114 +381,67 @@
     </div>
   </div>
 
-  <div class="grid grid--3 fab">
+  <p class="fab__hint mono" aria-hidden="true">swipe for all six →</p>
+  <div class="grid grid--3 fab reveal">
 
-    <article class="die reveal" tabindex="0" aria-label="TinyTapeStation chip. Press Enter to flip." style="--dc:#FEA23A">
-      <div class="die__inner">
-        <div class="die__face die__front">
-          <span class="die__pdk mono">SKY130A</span>
-          <h3>TinyTapeStation</h3>
-          <p class="die__sub">Retro game console ASIC</p>
-          <span class="die__meta mono">TT10 → ttsky25b · 2×2 tiles</span>
-          <span class="die__hint mono">flip ↻</span>
-        </div>
-        <div class="die__face die__back">
-          <p>PPU, APU, sprite engine and a built-in dragon mini-game, with NES controller input.
+    <article class="die" style="--dc:#FEA23A">
+      <span class="die__pdk mono">SKY130A</span>
+      <h3>TinyTapeStation</h3>
+      <p class="die__sub">Retro game console ASIC</p>
+      <p class="die__desc">PPU, APU, sprite engine and a built-in dragon mini-game, with NES controller input.
           The flagship: a video game system recreated from the gate level.</p>
-          <span class="mono die__clock">25 MHz · Verilog</span>
-          <a class="mono" href="https://github.com/Sheffield-Chip-Design-Team/TinyTapeStation" target="_blank" rel="noopener">repo →</a>
-        </div>
-      </div>
+      <p class="die__meta mono">TT10 → ttsky25b · 2×2 tiles · 25 MHz · Verilog</p>
+      <a class="die__repo mono" href="https://github.com/Sheffield-Chip-Design-Team/TinyTapeStation" target="_blank" rel="noopener" aria-label="TinyTapeStation repository on GitHub">repo →</a>
     </article>
 
-    <article class="die reveal" tabindex="0" aria-label="SHaRC VGA Demo chip. Press Enter to flip." style="--dc:#6CCCD8">
-      <div class="die__inner">
-        <div class="die__face die__front">
-          <span class="die__pdk mono">SKY130A</span>
-          <h3>SHaRC VGA Demo</h3>
-          <p class="die__sub">Demoscene chip</p>
-          <span class="die__meta mono">ttsky26a · 2×2 tiles</span>
-          <span class="die__hint mono">flip ↻</span>
-        </div>
-        <div class="die__face die__back">
-          <p>Our logo, drawn live over VGA by dedicated silicon: palette, sync generator and
+    <article class="die" style="--dc:#6CCCD8">
+      <span class="die__pdk mono">SKY130A</span>
+      <h3>SHaRC VGA Demo</h3>
+      <p class="die__sub">Demoscene chip</p>
+      <p class="die__desc">Our logo, drawn live over VGA by dedicated silicon: palette, sync generator and
           bitmap ROM. Art you can probe with an oscilloscope.</p>
-          <span class="mono die__clock">25 MHz · Verilog</span>
-          <a class="mono" href="https://github.com/Sheffield-Chip-Design-Team/tiny-demoscene" target="_blank" rel="noopener">repo →</a>
-        </div>
-      </div>
+      <p class="die__meta mono">ttsky26a · 2×2 tiles · 25 MHz · Verilog</p>
+      <a class="die__repo mono" href="https://github.com/Sheffield-Chip-Design-Team/tiny-demoscene" target="_blank" rel="noopener" aria-label="SHaRC VGA Demo repository on GitHub">repo →</a>
     </article>
 
-    <article class="die reveal" tabindex="0" aria-label="SNES/NES Receiver chip. Press Enter to flip." style="--dc:#7DA3E8">
-      <div class="die__inner">
-        <div class="die__face die__front">
-          <span class="die__pdk mono">SKY130</span>
-          <h3>SNES/NES Receiver</h3>
-          <p class="die__sub">RISC-V game-pad peripheral</p>
-          <span class="die__meta mono">ttsky25a · 1×1 tile</span>
-          <span class="die__hint mono">flip ↻</span>
-        </div>
-        <div class="die__face die__back">
-          <p>Reads button states from SNES and NES controllers as a memory-mapped peripheral for
+    <article class="die" style="--dc:#7DA3E8">
+      <span class="die__pdk mono">SKY130</span>
+      <h3>SNES/NES Receiver</h3>
+      <p class="die__sub">RISC-V game-pad peripheral</p>
+      <p class="die__desc">Reads button states from SNES and NES controllers as a memory-mapped peripheral for
           the TinyQV RISC-V CPU. Our RISC-V peripheral competition entry.</p>
-          <span class="mono die__clock">64 MHz · Verilog</span>
-          <a class="mono" href="https://github.com/Sheffield-Chip-Design-Team/retro-pad-rv-peripheral" target="_blank" rel="noopener">repo →</a>
-        </div>
-      </div>
+      <p class="die__meta mono">ttsky25a · 1×1 tile · 64 MHz · Verilog</p>
+      <a class="die__repo mono" href="https://github.com/Sheffield-Chip-Design-Team/retro-pad-rv-peripheral" target="_blank" rel="noopener" aria-label="SNES/NES Receiver repository on GitHub">repo →</a>
     </article>
 
-    <article class="die reveal" tabindex="0" aria-label="BSS UART chip. Press Enter to flip." style="--dc:#9ADBE8">
-      <div class="die__inner">
-        <div class="die__face die__front">
-          <span class="die__pdk mono">SKY130A</span>
-          <h3>BSS UART</h3>
-          <p class="die__sub">Serial IP test chip</p>
-          <span class="die__meta mono">ttsky26a · 1×1 tile</span>
-          <span class="die__hint mono">flip ↻</span>
-        </div>
-        <div class="die__face die__back">
-          <p>The Byte-Sized Serial UART: SHaRC's in-house UART IP with TX, RX and FIFO,
+    <article class="die" style="--dc:#9ADBE8">
+      <span class="die__pdk mono">SKY130A</span>
+      <h3>BSS UART</h3>
+      <p class="die__sub">Serial IP test chip</p>
+      <p class="die__desc">The Byte-Sized Serial UART: SHaRC's in-house UART IP with TX, RX and FIFO,
           proven in silicon so other projects can reuse it with confidence.</p>
-          <span class="mono die__clock">64 MHz · Verilog</span>
-          <a class="mono" href="https://github.com/Sheffield-Chip-Design-Team/tiny-uart-test" target="_blank" rel="noopener">repo →</a>
-        </div>
-      </div>
+      <p class="die__meta mono">ttsky26a · 1×1 tile · 64 MHz · Verilog</p>
+      <a class="die__repo mono" href="https://github.com/Sheffield-Chip-Design-Team/tiny-uart-test" target="_blank" rel="noopener" aria-label="BSS UART repository on GitHub">repo →</a>
     </article>
 
-    <article class="die reveal" tabindex="0" aria-label="SPI Memory Test chip. Press Enter to flip." style="--dc:#6CCCD8">
-      <div class="die__inner">
-        <div class="die__face die__front">
-          <span class="die__pdk mono">SKY130A</span>
-          <h3>SPI Memory Test</h3>
-          <p class="die__sub">Memory controller tile</p>
-          <span class="die__meta mono">ttsky26a · 1×1 tile</span>
-          <span class="die__hint mono">flip ↻</span>
-        </div>
-        <div class="die__face die__back">
-          <p>SPI RAM reader with VGA timing output: the test vehicle for SHaRC's SPI memory
+    <article class="die" style="--dc:#6CCCD8">
+      <span class="die__pdk mono">SKY130A</span>
+      <h3>SPI Memory Test</h3>
+      <p class="die__sub">Memory controller tile</p>
+      <p class="die__desc">SPI RAM reader with VGA timing output: the test vehicle for SHaRC's SPI memory
           controller block, switchable between SPI and VGA modes on the same pins.</p>
-          <span class="mono die__clock">25 MHz · Verilog</span>
-          <a class="mono" href="https://github.com/Sheffield-Chip-Design-Team/tiny-spi-mem-ctrl-test" target="_blank" rel="noopener">repo →</a>
-        </div>
-      </div>
+      <p class="die__meta mono">ttsky26a · 1×1 tile · 25 MHz · Verilog</p>
+      <a class="die__repo mono" href="https://github.com/Sheffield-Chip-Design-Team/tiny-spi-mem-ctrl-test" target="_blank" rel="noopener" aria-label="SPI Memory Test repository on GitHub">repo →</a>
     </article>
 
-    <article class="die reveal" tabindex="0" aria-label="Super-Simple-SPI-CPU chip. Press Enter to flip." style="--dc:#FEA23A">
-      <div class="die__inner">
-        <div class="die__face die__front">
-          <span class="die__pdk mono">GF180MCU</span>
-          <h3>Super-Simple-SPI-CPU</h3>
-          <p class="die__sub">4-bit CPU</p>
-          <span class="die__meta mono">ttgf0p2 · 1×1 tile</span>
-          <span class="die__hint mono">flip ↻</span>
-        </div>
-        <div class="die__face die__back">
-          <p>The Aeolus 4-bit CPU, loading its programs from QSPI flash. Our first chip on
+    <article class="die" style="--dc:#FEA23A">
+      <span class="die__pdk mono">GF180MCU</span>
+      <h3>Super-Simple-SPI-CPU</h3>
+      <p class="die__sub">4-bit CPU</p>
+      <p class="die__desc">The Aeolus 4-bit CPU, loading its programs from QSPI flash. Our first chip on
           GlobalFoundries' 180&nbsp;nm open PDK, and the seed of the tetra-soc project.</p>
-          <span class="mono die__clock">30 MHz · Verilog</span>
-          <a class="mono" href="https://github.com/Sheffield-Chip-Design-Team/super-simple-spi-cpu" target="_blank" rel="noopener">repo →</a>
-        </div>
-      </div>
+      <p class="die__meta mono">ttgf0p2 · 1×1 tile · 30 MHz · Verilog</p>
+      <a class="die__repo mono" href="https://github.com/Sheffield-Chip-Design-Team/super-simple-spi-cpu" target="_blank" rel="noopener" aria-label="Super-Simple-SPI-CPU repository on GitHub">repo →</a>
     </article>
 
   </div>
@@ -534,6 +511,16 @@
     Plus two layouts signed off in the IEEE SSCS Chipathon, a final-10 place in the EPC Hammermen
     Prize and more: <a href="projects.html#competitions">see our competitions →</a>
   </p>
+  <div class="press reveal">
+    <h3 class="press__head">In the news</h3>
+    <p class="library__sub">Our Tiny Tapeout workshop and the TinyTapeStation, as others reported them:</p>
+    <div class="partners library">
+      <a class="chipname" href="https://sheffield.ac.uk/eee/news/largest-uk-tiny-tapeout-workshop-university-sheffield-brings-hands-chip-design-120-students" target="_blank" rel="noopener">University of Sheffield · May 2026</a>
+      <a class="chipname" href="https://www.ensilica.com/news-and-insight/largest-uk-tiny-tapeout-workshop-at-university-of-sheffield-brings-hands-on-chip-design-to-120-students/" target="_blank" rel="noopener">EnSilica · May 2026</a>
+      <a class="chipname" href="https://www.electronicsworld.co.uk/university-of-sheffield-recent-tiny-tapeout-workshop-brought-together-over-120-design-students/41455/" target="_blank" rel="noopener">Electronics World · May 2026</a>
+      <a class="chipname" href="https://www.rs-online.com/designspark/the-tiny-tapestation-sharcs-open-source-asic-for-retro-gaming" target="_blank" rel="noopener">RS DesignSpark · TinyTapeStation</a>
+    </div>
+  </div>
 </section>
 
 <!-- ============ COMMUNITY ============ -->
@@ -694,7 +681,7 @@
   </div>
 </section>
 
-<!-- ============ JOIN ============ -->
+<!-- ============ JOIN + CONTACT ============ -->
 <section class="section" id="join">
   <div class="bg-traces bg-traces--top" aria-hidden="true">
     <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
@@ -728,50 +715,33 @@
         path leads all the way to tapeout.
       </p>
       <ul class="join__steps">
-        <li><span class="mono">01</span> Message us on Instagram or LinkedIn</li>
+        <li><span class="mono">01</span> Message us on Instagram</li>
         <li><span class="mono">02</span> Ask for the next lab session or seminar, and come along</li>
         <li><span class="mono">03</span> Pick a project team</li>
         <li><span class="mono">04</span> Ship silicon</li>
       </ul>
       <div class="hero__cta">
         <a class="btn btn--accent" href="https://www.instagram.com/sharc_sheffield/" target="_blank" rel="noopener">Message us on Instagram</a>
-        <a class="btn btn--ghost" href="https://www.linkedin.com/company/sharc-sheffield" target="_blank" rel="noopener">Message us on LinkedIn</a>
       </div>
     </div>
-    <img class="join__mark" src="assets/brand/sharc-mark-lightblue.svg" alt="SHaRC fin mark" width="300" height="316">
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section class="section section--contact" id="contact">
-  <div class="section__head reveal">
-    <p class="kicker mono">// get in touch</p>
-    <h2>Contact us</h2>
-    <p class="section__lede">We run everything through our social channels, so a message there is the
-    quickest way to reach us.</p>
-  </div>
-  <div class="grid grid--3">
-    <article class="card card--contact reveal">
-      <span class="event__when mono">Students</span>
-      <h3>Join or ask a question</h3>
-      <p>Want to join, or just curious what we do? Message us on Instagram and we'll point you to the
-      next session.</p>
-      <a class="btn btn--accent" href="https://www.instagram.com/sharc_sheffield/" target="_blank" rel="noopener">Message us on Instagram</a>
-    </article>
-    <article class="card card--contact reveal">
-      <span class="event__when mono">Sponsors · employers · collaborators</span>
-      <h3>Work with us</h3>
-      <p>Sponsorship, recruitment, speaking at a Chip Talk, hosting a visit or starting a chip design
-      group at your own university: message us on LinkedIn.</p>
-      <a class="btn btn--accent" href="https://www.linkedin.com/company/sharc-sheffield" target="_blank" rel="noopener">Message us on LinkedIn</a>
-    </article>
-    <article class="card card--contact reveal">
-      <span class="event__when mono">Open source</span>
-      <h3>Use or improve our designs</h3>
-      <p>Our chips, IP and tools are open. Browse the code, open an issue or send a pull request
-      on GitHub.</p>
-      <a class="btn btn--accent" href="https://github.com/Sheffield-Chip-Design-Team" target="_blank" rel="noopener">Browse our GitHub</a>
-    </article>
+    <div class="join__contact" id="contact">
+      <p class="kicker mono">// get in touch</p>
+      <article class="contact-item">
+        <span class="event__when mono">Sponsors · employers · collaborators</span>
+        <h3>Work with us</h3>
+        <p>Sponsorship, recruitment, speaking at a Chip Talk, hosting a visit or starting a chip design
+        group at your own university.</p>
+        <a class="btn btn--accent" href="https://www.linkedin.com/company/sharc-sheffield" target="_blank" rel="noopener">Message us on LinkedIn</a>
+      </article>
+      <article class="contact-item">
+        <span class="event__when mono">Open source</span>
+        <h3>Use or improve our designs</h3>
+        <p>Our chips, IP and tools are open. Browse the code, open an issue or send a pull request.</p>
+        <a class="btn btn--ghost" href="https://github.com/Sheffield-Chip-Design-Team" target="_blank" rel="noopener">Browse our GitHub</a>
+      </article>
+      <p class="cta-note">We run everything through our social channels, so a message there is the
+      quickest way to reach us.</p>
+    </div>
   </div>
 </section>
 
@@ -799,6 +769,6 @@
   <p class="footer__fine mono">© <span id="year"></span> SHaRC · built by students who'd rather be writing Verilog</p>
 </footer>
 
-<script src="assets/js/main.js?v=2026-12-25" defer></script>
+<script src="assets/js/main.js?v=2026-12-26" defer></script>
 </body>
 </html>
