@@ -9,13 +9,19 @@ Public website for **SHaRC — Sheffield Hardware and Reconfigurable Computing**
 Plain HTML, CSS and vanilla JavaScript — no build step, no dependencies. GitHub Pages serves the repo as-is.
 
 ```
-index.html              the site (single page)
+index.html              home page: highlights of everything below
+projects.html           every project team in detail, the silicon library, competitions
+events.html             every event, with photos
 assets/css/style.css    styles (palette + type defined in BRANDING.md)
 assets/js/main.js       nav, scroll reveals, counters, hero chip animation
 assets/brand/           SVG logo colourways (master uses currentColor)
 assets/img/logos/       original high-res PNG logos
 BRANDING.md             brand guidelines
 ```
+
+The nav, footer and `<head>` are repeated in each page, so a change to one needs
+making in all three. When CSS or JS changes, bump the `?v=` on the stylesheet and
+script links in every page so browsers don't pair new HTML with a cached old file.
 
 ## Local development
 
