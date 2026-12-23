@@ -44,7 +44,7 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .mono { font-family: var(--mono); }
 .small { font-size: .85rem; color: var(--muted); }
 .grad {
-  background: linear-gradient(92deg, var(--lblue), var(--blue) 55%, var(--violet));
+  background: linear-gradient(92deg, var(--lblue), #7DA3E8 55%, #A78BFA);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .kicker { color: var(--orange); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .9em; }
@@ -82,7 +82,7 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .nav__brand { display: flex; align-items: center; gap: .6rem; font-weight: 900; font-size: 1.3rem; color: var(--white); letter-spacing: .01em; }
 .nav__brand:hover { text-decoration: none; }
 .nav__links { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.7rem); }
-.nav__links a:not(.btn) { color: var(--white); font-weight: 600; font-size: .98rem; opacity: .85; }
+.nav__links a:not(.btn) { white-space: nowrap; color: var(--white); font-weight: 600; font-size: .98rem; opacity: .85; }
 .nav__links a:not(.btn):hover { opacity: 1; color: var(--lblue); text-decoration: none; }
 .nav__toggle { display: none; background: none; border: 0; cursor: pointer; padding: .4rem; }
 .nav__toggle span { display: block; width: 24px; height: 2px; background: var(--white); margin: 5px 0; transition: .2s; }
@@ -376,7 +376,7 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .road { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; border-bottom: 1px solid var(--line); }
 .road .photo { border: 0; border-radius: 0; }
 .road .photo img { aspect-ratio: 3 / 4; }
-.road .photo figcaption { font-size: .64rem; }
+.road .photo figcaption { font-size: .72rem; }
 .road--duo { grid-template-columns: repeat(2, 1fr); }
 .road--duo .photo img { aspect-ratio: 4 / 3; }
 .road--duo .photo figcaption { font-size: .72rem; }
@@ -432,6 +432,14 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .join__steps .mono { color: var(--orange); font-size: .82rem; }
 .join__mark { justify-self: center; width: min(72%, 300px); height: auto; filter: drop-shadow(0 12px 40px rgba(108,204,216,.25)); }
 
+/* contact */
+.section--contact { padding-top: 2.5rem; }
+.card--contact { display: flex; flex-direction: column; align-items: flex-start; }
+.card--contact .event__when { color: var(--lblue); border-color: var(--line); }
+.card--contact p { flex: 1; }
+.card--contact .btn { margin-top: .6rem; }
+.cta-note { margin-top: 1rem; color: var(--muted); font-size: .95rem; }
+
 /* footer */
 .footer { border-top: 1px solid var(--line); padding: 2.6rem clamp(1rem, 4vw, 2.6rem) 1.6rem; }
 .footer__inner {
@@ -440,7 +448,8 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 }
 .footer__brand { display: flex; gap: 1rem; align-items: start; color: var(--muted); }
 .footer__brand strong { color: var(--white); }
-.footer__links { display: flex; gap: 1.6rem; align-items: center; }
+.footer__links { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; align-items: center; }
+.footer__links span { color: var(--muted); }
 .footer__fine { max-width: var(--maxw); margin: 2rem auto 0; color: var(--muted); font-size: .76rem; }
 
 /* JS marks off-screen blocks idle so their looping animations stop costing frames */
@@ -465,7 +474,8 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   .road .photo img { aspect-ratio: 4 / 3; }
   .strip__item { height: 170px; }
 }
-@media (max-width: 760px) {
+/* nine nav items need about 1,000px; below that, use the menu button */
+@media (max-width: 1040px) {
   .nav__links {
     position: fixed; inset: 0 0 auto 0; top: 58px; flex-direction: column; align-items: flex-start;
     background: #0d1424; padding: 1.4rem clamp(1rem,4vw,2.6rem) 1.8rem;
@@ -473,6 +483,8 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   }
   .nav__links.is-open { display: flex; }
   .nav__toggle { display: block; }
+}
+@media (max-width: 760px) {
   .stats { grid-template-columns: 1fr 1fr; }
   .timeline__item { grid-template-columns: 3.2rem 1fr; gap: .9rem; }
   .timeline__badge { width: 3.2rem; height: 3.2rem; font-size: 1rem; }
