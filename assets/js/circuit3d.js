@@ -1,20 +1,24 @@
 /* The 3D model in the hero. It starts as one real NAND gate, comes apart
-   into its layers as the page scrolls, then closes up while five more cells
-   arrive and are wired into a small complete circuit: a ring oscillator.
-   Drag to turn it. Plain WebGL, no libraries.
+   into its layers as the page scrolls, and closes up. Then the camera keeps
+   pulling back: five more cells arrive and are wired into a ring oscillator,
+   the circuit turns out to be a speck in the middle of a die with four bond
+   pads, and the die is wired into a six-pin plastic package. Everything is
+   drawn to the same scale. Drag to turn it. Plain WebGL, no libraries.
 
    Cells: the layouts of four standard cells from the IHP Open PDK (Apache
    License 2.0), using the polygons and layer heights extracted by SkillSurf,
    "Standard Cells in 3D" (CC BY 4.0).
-   Wiring (via 1, metal 2, via 2, metal 3): drawn by hand for this page. It
-   follows the PDK's wire widths, spacing, directions and heights, but it did
-   not come from a place-and-route tool and has not been rule-checked.
-   See THIRD_PARTY.md. */
+   Everything else is drawn by hand for this page: the wiring, the die and
+   its pads, the bond wires and the package. The sizes are realistic (the
+   PDK's wire widths, spacing and layer heights; an 80 micrometre pad; a
+   package the size of a SOT-23), but none of it came from a design tool and
+   none of it has been rule-checked. See THIRD_PARTY.md. */
 (function () {
   "use strict";
 
   var root = document.getElementById("circuit");
   if (!root) return;
+  var track = root.parentNode;
   var view = root.querySelector(".circuit__view");
   var canvas = root.querySelector("canvas");
   var hero = document.getElementById("top");
@@ -22,7 +26,7 @@
   var hint = hero.querySelector(".hero__scroll");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ----- the data. x and y in nanometres, heights (z) in micrometres -----
+  /* ----- the cells. x and y in nanometres, heights (z) in micrometres -----
      CELLS: each cell's shapes by layer; contacts are boxes (x0, y0, x1, y1).
      PLACE: where each cell sits (name, x, y, orientation). The first one is
             the NAND gate the page opens on. Row two is upside down ("S" is
@@ -155,8 +159,8 @@
       [0, 780, 6505, 970, 6695], [1, 725, 6450, 1025, 6750], [2, 780, 6505, 970, 6695],
       [3, -600, 6500, 1025, 6700]]
   ];
-  // Metal and contact heights are to scale (IHP stack-up); the silicon and
-  // gate layers are drawn thick enough to see.
+  // Metal, via and contact heights are to scale (IHP stack-up); the silicon
+  // and gate layers are drawn thick enough to see.
   var LAYERS = [
     { id: "sub", level: 0, z: [-0.4, 0], color: "#34435f" },
     // a hair bigger than the substrate, so the faces they share don't flicker
@@ -167,24 +171,35 @@
     { id: "cont", level: 4, z: [0.05, 1.04], color: "#b9c4d8" },
     { id: "m1", level: 5, z: [1.04, 1.46], color: "#6cccd8" }
   ];
+  var VIA = "#e3e9f4", METAL2 = "#fea23a", METAL3 = "#ff7d9c", TOP = "#eef2f8", STACK = "#8e9bb3";
   var WIRE_LAYERS = [
-    { z: [1.46, 2.0], color: "#e3e9f4" },
-    { z: [2.0, 2.49], color: "#fea23a" },
-    { z: [2.49, 3.03], color: "#e3e9f4" },
-    { z: [3.03, 3.52], color: "#ff7d9c" }
+    { z: [1.46, 2.0], color: VIA },
+    { z: [2.0, 2.49], color: METAL2 },
+    { z: [2.49, 3.03], color: VIA },
+    { z: [3.03, 3.52], color: METAL3 }
   ];
+  var TOP_Z = [11.23, 14.23];   // the thick top metal that pads are made of
   var LEVEL_Z = [[-0.4, 0], [-0.25, 0], [0, 0.05], [0.05, 0.25], [0.05, 1.04], [1.04, 1.46]];
   var GAP = 0.5;                // extra height per level when the gate is fully open
-  var PERSPECTIVE = 0.05;
-  // what the camera frames: the gate alone, then the whole circuit
-  var GATE = { x: 0.96, y: 1.89, r: 2.12 };
-  var CHIP = { x: 3.135, y: 3.78, r: 5.25, zs: [-0.4, 3.52], mid: 1.56 };
+  var CX = 3.36, CY = 3.78;     // the middle of the circuit; the die and package are centred on it
+
+  // What the camera frames at each stage: centre, radius of the circle the
+  // model turns in, lowest and highest point, the height it turns about, how
+  // strong the perspective is and how depth is scaled (both shrink as the
+  // scene grows, so every stage looks the same shape on screen).
+  var VIEWS = [
+    { x: 0.96, y: 1.89, r: 2.12, persp: 0.05, depth: 0.1 },                                       // the gate
+    { x: 3.135, y: CY, r: 5.25, zs: [-0.4, 3.52], mid: 1.56, persp: 0.05, depth: 0.1 },           // the circuit
+    { x: CX, y: CY, r: 245, zs: [-184, 14.23], mid: -60, persp: 0.001, depth: 0.0014 },           // the die
+    { x: CX, y: CY, r: 2060, zs: [-930, 280], mid: -325, persp: 0.00012, depth: 0.00016 }         // the package
+  ];
 
   var tags = [].slice.call(root.querySelectorAll(".circuit__tag"));
   var marks = [].slice.call(root.querySelectorAll("[data-x]"));
 
-  /* ----- polygons to triangles and outlines ----- */
+  /* ----- shapes to triangles and outlines ----- */
   function box(x0, y0, x1, y1) { return [x0, y0, x0, y1, x1, y1, x1, y0]; }
+  function rgbOf(color) { return [1, 3, 5].map(function (i) { return parseInt(color.substr(i, 2), 16) / 255; }); }
 
   // Every shape has only horizontal and vertical edges, so slicing it at each
   // corner's y gives plain rectangles.
@@ -213,21 +228,22 @@
     return out;
   }
 
-  // Add one shape, z[0] to z[1] high, to a mesh. Each corner carries a
-  // position, a facing direction and a colour: nine numbers.
+  // Each corner of a mesh carries a position, a facing direction and a
+  // colour: nine numbers.
+  function quad(mesh, rgb, a, b, c, d, n) {
+    [a, b, c, a, c, d].forEach(function (v) { mesh.tri.push(v[0], v[1], v[2], n[0], n[1], n[2], rgb[0], rgb[1], rgb[2]); });
+  }
+
+  // Add one flat shape (nanometres), z[0] to z[1] high, to a mesh.
   function solid(mesh, p, z, color) {
-    var rgb = [1, 3, 5].map(function (i) { return parseInt(color.substr(i, 2), 16) / 255; });
-    var z0 = z[0], z1 = z[1], i, turn = 0;
-    function quad(a, b, c, d, n) {
-      [a, b, c, a, c, d].forEach(function (v) { mesh.tri.push(v[0], v[1], v[2], n[0], n[1], n[2], rgb[0], rgb[1], rgb[2]); });
-    }
+    var rgb = rgbOf(color), z0 = z[0], z1 = z[1], i, turn = 0;
     function seg(a, b) {
       mesh.line.push(a[0], a[1], a[2], 0, 0, 1, rgb[0], rgb[1], rgb[2], b[0], b[1], b[2], 0, 0, 1, rgb[0], rgb[1], rgb[2]);
     }
     rects(p).forEach(function (r) {
       var x0 = r[0] / 1000, y0 = r[1] / 1000, x1 = r[2] / 1000, y1 = r[3] / 1000;
       [[z1, 1], [z0, -1]].forEach(function (f) {
-        quad([x0, y0, f[0]], [x1, y0, f[0]], [x1, y1, f[0]], [x0, y1, f[0]], [0, 0, f[1]]);
+        quad(mesh, rgb, [x0, y0, f[0]], [x1, y0, f[0]], [x1, y1, f[0]], [x0, y1, f[0]], [0, 0, f[1]]);
       });
     });
     // walk the corners clockwise, so the outside is to the left of each edge;
@@ -242,25 +258,56 @@
       var j = (i + 2) % p.length;
       var ax = p[i] / 1000, ay = p[i + 1] / 1000, bx = p[j] / 1000, by = p[j + 1] / 1000;
       var len = Math.abs(bx - ax) + Math.abs(by - ay);
-      quad([ax, ay, z0], [bx, by, z0], [bx, by, z1], [ax, ay, z1], [(ay - by) / len, (bx - ax) / len, 0]);
+      quad(mesh, rgb, [ax, ay, z0], [bx, by, z0], [bx, by, z1], [ax, ay, z1], [(ay - by) / len, (bx - ax) / len, 0]);
       seg([ax, ay, z1], [bx, by, z1]);
       seg([ax, ay, z0], [bx, by, z0]);
       seg([ax, ay, z0], [ax, ay, z1]);
     }
   }
+  // a plain block, in micrometres
+  function slab(mesh, xa, ya, xb, yb, z0, z1, color) {
+    solid(mesh, box(Math.min(xa, xb) * 1000, Math.min(ya, yb) * 1000, Math.max(xa, xb) * 1000, Math.max(ya, yb) * 1000), [z0, z1], color);
+  }
+  // a square rod between two points, for the bond wires
+  function rod(mesh, a, b, thick, color) {
+    var rgb = rgbOf(color);
+    var d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    var flat = Math.sqrt(d[0] * d[0] + d[1] * d[1]), len = Math.sqrt(flat * flat + d[2] * d[2]);
+    var u = [-d[1] / flat, d[0] / flat, 0];                                           // sideways
+    var v = [-d[0] * d[2] / (flat * len), -d[1] * d[2] / (flat * len), flat / len];   // upwards
+    function at(p, su, sv) {
+      return [0, 1, 2].map(function (k) { return p[k] + (u[k] * su + v[k] * sv) * thick / 2; });
+    }
+    // four long faces: the two sides (s) and the top and bottom (t)
+    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (f) {
+      var s = f[0], t = f[1], n = s ? u : v, sign = s || t;
+      var c1 = s ? [s, -1] : [-1, t], c2 = s ? [s, 1] : [1, t];
+      quad(mesh, rgb, at(a, c1[0], c1[1]), at(b, c1[0], c1[1]), at(b, c2[0], c2[1]), at(a, c2[0], c2[1]),
+        [n[0] * sign, n[1] * sign, n[2] * sign]);
+    });
+  }
 
-  // The pieces that move on their own: the gate's six levels, then each
-  // other cell, then each wire.
+  /* ----- the pieces that move on their own -----
+     show(p) says how solid a piece is at point p of the story (0 to 1);
+     fall is how far above its place it starts; fine pieces are too small to
+     draw once the camera is far away. */
   var pieces = [];
-  function piece(kind, n) {
-    var m = { kind: kind, n: n, tri: [], line: [] };
+  function ease(from, to, x) {
+    var u = Math.min(Math.max((x - from) / (to - from), 0), 1);
+    return u * u * (3 - 2 * u);
+  }
+  function piece(from, to, fall, opts) {
+    var m = { tri: [], line: [], fall: fall, show: function (p) { return ease(from, to, p); } };
+    for (var k in opts) m[k] = opts[k];
     pieces.push(m);
     return m;
   }
+
+  // the gate's six levels, then the other cells one after another
   PLACE.forEach(function (at, i) {
     var cell = CELLS[at[0]];
-    var levels = i ? null : [0, 1, 2, 3, 4, 5].map(function (n) { return piece("gate", n); });
-    var whole = i ? piece("cell", i - 1) : null;
+    var levels = i ? null : [0, 1, 2, 3, 4, 5].map(function (n) { return piece(-1, 0, 0, { level: n, fine: true }); });
+    var whole = i ? piece(0.275 + 0.025 * i, 0.355 + 0.025 * i, 1.4, { fine: true }) : null;
     LAYERS.forEach(function (L) {
       var shapes = L.id === "sub" ? [box(0, 0, cell.w, H)]
         : L.id === "nwell" ? [box(-6, 1750, cell.w + 6, H + 6)]
@@ -269,24 +316,96 @@
       shapes.forEach(function (p) { solid(whole || levels[L.level], placed(p, at), L.z, L.color); });
     });
   });
+  // the wires between the cells, in signal order
   WIRES.forEach(function (net, k) {
-    var m = piece("wire", k);
+    var m = piece(0.44 + 0.012 * k, 0.5 + 0.012 * k, 1.4, { fine: true });
     net.forEach(function (b) { solid(m, box(b[1], b[2], b[3], b[4]), WIRE_LAYERS[b[0]].z, WIRE_LAYERS[b[0]].color); });
   });
+
+  // The way out to the pads. Enable and out carry on along metal 3 to a
+  // stack of vias; the VDD rail in the middle runs out to its own stack; the
+  // two VSS rails are tied together by a metal 2 strap.
+  var hook = piece(0.61, 0.66, 3, { fine: true });
+  [1.685, 6.6].forEach(function (y) {
+    slab(hook, -2.6, y - 0.1, -0.5, y + 0.1, 3.03, 3.52, METAL3);
+    slab(hook, -3.4, y - 0.8, -1.8, y + 0.8, 3.52, TOP_Z[0], VIA);
+  });
+  slab(hook, 6.72, 3.56, 10, 4, 1.04, 1.46, LAYERS[6].color);
+  slab(hook, 8.4, 2.98, 10, 4.58, 1.46, TOP_Z[0], VIA);
+  slab(hook, 6.72, 0, 7.5, 0.22, 1.04, 1.46, LAYERS[6].color);
+  slab(hook, 6.72, 7.34, 7.5, 7.56, 1.04, 1.46, LAYERS[6].color);
+  slab(hook, 7.105, 0.015, 7.295, 0.205, 1.46, 2, VIA);
+  slab(hook, 7.105, 7.355, 7.295, 7.545, 1.46, 2, VIA);
+  slab(hook, 7.05, -3.8, 7.35, 7.56, 2, 2.49, METAL2);
+  slab(hook, 6.4, -4.6, 8, -3, 2.49, TOP_Z[0], VIA);
+
+  // Top-metal tracks, 2 micrometres wide, from those stacks to the four
+  // pads, and a seal ring round the edge of the die.
+  var tracks = piece(0.64, 0.7, 3, { fine: true });
+  [[-40, 0.685, -1.6, 2.685], [-41, -57.22, -39, 2.685], [-60, -57.22, -39, -55.22],       // enable
+    [-40, 5.6, -1.6, 7.6], [-41, 5.6, -39, 64.78], [-60, 62.78, -39, 64.78],               // out
+    [8.4, 2.78, 46, 4.78], [44, 2.78, 46, 64.78], [44, 62.78, 66, 64.78],                  // VDD
+    [6.4, -4.8, 46, -2.8], [44, -57.22, 46, -2.8], [44, -57.22, 66, -55.22]                // VSS
+  ].forEach(function (b) { slab(tracks, b[0], b[1], b[2], b[3], TOP_Z[0], TOP_Z[1], TOP); });
+  [[-160, -160, 160, -155], [-160, 155, 160, 160], [-160, -155, -155, 155], [155, -155, 160, 155]].forEach(function (b) {
+    slab(tracks, CX + b[0], CY + b[1], CX + b[2], CY + b[3], 1.04, TOP_Z[1], STACK);
+  });
+
+  // the die: a block of silicon 340 micrometres square, and four 80 micrometre
+  // pads, each a stack of every metal layer under a top-metal plate
+  var die = piece(0.62, 0.7, 0, {});
+  slab(die, CX - 170, CY - 170, CX + 170, CY + 170, -184, 0, LAYERS[0].color);
+  var pads = piece(0.65, 0.73, 6, {});
+  var CORNERS = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+  CORNERS.forEach(function (s) {
+    var x = CX + s[0] * 100, y = CY + s[1] * 60;
+    slab(pads, x - 38, y - 38, x + 38, y + 38, 1.04, TOP_Z[0], STACK);
+    slab(pads, x - 40, y - 40, x + 40, y + 40, TOP_Z[0], TOP_Z[1], TOP);
+  });
+
+  // The package, the size of a six-pin SOT-23: a metal frame (a paddle under
+  // the die and six legs), gold bond wires from the pads to four of the
+  // legs, and the plastic body moulded round it all.
+  var LEAD = "#c9d1de";
+  var frame = piece(0.83, 0.89, -260, {});
+  slab(frame, CX - 450, CY - 350, CX + 450, CY + 350, -334, -204, LEAD);
+  [-950, 0, 950].forEach(function (x) {
+    [-1, 1].forEach(function (s) {
+      slab(frame, CX + x - 200, CY + s * 480, CX + x + 200, CY + s * 1000, -334, -204, LEAD);
+      slab(frame, CX + x - 200, CY + s * 1000, CX + x + 200, CY + s * 1130, -930, -204, LEAD);
+      slab(frame, CX + x - 200, CY + s * 1130, CX + x + 200, CY + s * 1400, -930, -800, LEAD);
+    });
+  });
+  var bonds = piece(0.87, 0.925, 160, {});
+  CORNERS.forEach(function (s) {
+    var from = [CX + s[0] * 100, CY + s[1] * 60, TOP_Z[1]], to = [CX + s[0] * 950, CY + s[1] * 580, -204], last = null;
+    slab(bonds, from[0] - 22, from[1] - 22, from[0] + 22, from[1] + 22, TOP_Z[1], TOP_Z[1] + 16, "#ffd166");
+    for (var i = 0; i <= 14; i++) {
+      var t = i / 14;
+      var at = [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t,
+        from[2] + (to[2] - from[2]) * t + 720 * t * (1 - t) * (1 - 0.45 * t)];   // the wire loops up, then down
+      if (last) rod(bonds, last, at, 26, "#ffd166");
+      last = at;
+    }
+  });
+  // the body ends up see-through, so the die and wires stay in view
+  var mould = piece(0.92, 0.985, 0, { glass: 0.6 });
+  slab(mould, CX - 1450, CY - 800, CX + 1450, CY + 800, -830, 280, "#3b4459");
+
   pieces.forEach(function (m) { m.tri = new Float32Array(m.tri); m.line = new Float32Array(m.line); });
 
   /* ----- WebGL ----- */
   var VERT =
     "attribute vec3 p; attribute vec3 n; attribute vec3 c;" +
-    "uniform vec4 turn; uniform vec4 fit; uniform vec3 origin; uniform float lift; uniform float bias;" +
+    "uniform vec4 turn; uniform vec4 fit; uniform vec3 origin; uniform vec2 lens; uniform float lift; uniform float bias;" +
     "varying float shade; varying vec3 col;" +
     "vec3 spin(vec3 v) {" +
     "  vec2 q = vec2(turn.x * v.x - turn.y * v.y, turn.y * v.x + turn.x * v.y);" +
     "  return vec3(q.x, v.z * turn.z + q.y * turn.w, q.y * turn.z - v.z * turn.w); }" +
     "void main() {" +
     "  vec3 v = spin(vec3(p.xy - origin.xy, p.z + lift - origin.z));" +
-    "  float w = 1.0 + " + PERSPECTIVE.toFixed(3) + " * v.z;" +
-    "  gl_Position = vec4(v.xy * fit.xy + fit.zw * w, v.z / 10.0 - bias * w, w);" +
+    "  float w = 1.0 + lens.x * v.z;" +
+    "  gl_Position = vec4(v.xy * fit.xy + fit.zw * w, v.z * lens.y - bias * w, w);" +
     "  shade = 0.42 + 0.66 * max(dot(spin(n), normalize(vec3(-0.45, 0.8, -0.55))), 0.0);" +
     "  col = c; }";
   // outline = 1 draws the thin light edges, 0 the lit faces
@@ -314,7 +433,7 @@
       at[a] = gl.getAttribLocation(prog, a);
       gl.enableVertexAttribArray(at[a]);
     });
-    ["turn", "fit", "origin", "lift", "bias", "alpha", "outline"].forEach(function (u) {
+    ["turn", "fit", "origin", "lens", "lift", "bias", "alpha", "outline"].forEach(function (u) {
       at[u] = gl.getUniformLocation(prog, u);
     });
     gl.enable(gl.DEPTH_TEST);
@@ -335,64 +454,70 @@
   // p is how far through the story the scroll is, 0 to 1
   var state = { p: reduceMotion ? 1 : 0, yaw: 0, tilt: 0 };
   var size = { w: 0, h: 0 };
-
-  function ease(from, to, x) {
-    var u = Math.min(Math.max((x - from) / (to - from), 0), 1);
-    return u * u * (3 - 2 * u);
-  }
   function mix(a, b, t) { return a + (b - a) * t; }
+  function grow(a, b, t) { return Math.exp(mix(Math.log(a), Math.log(b), t)); }   // even steps of zoom
 
   function draw() {
     if (!size.w || gl.isContextLost()) return;
     var p = state.p;
-    var open = ease(0, 0.28, p) * (1 - ease(0.4, 0.55, p));   // the gate's layers apart, then back
-    var wide = ease(0.45, 0.82, p);                           // the camera pulls back
-    var yaw = -0.8 + 0.35 * open + 0.2 * wide + state.yaw;
-    var tilt = Math.min(Math.max(0.6 - 0.12 * open + 0.2 * wide + state.tilt, 0.12), 1.45);
+    var open = ease(0, 0.15, p) * (1 - ease(0.22, 0.3, p));   // the gate's layers apart, then back
+    // the camera pulls back three times: to the circuit, the die, the package
+    var pulls = [ease(0.26, 0.46, p), ease(0.62, 0.78, p), ease(0.8, 0.93, p)];
+    var yaw = -0.8 + 0.35 * open + 0.2 * pulls[0] + state.yaw;
+    var tilt = Math.min(Math.max(0.6 - 0.12 * open + 0.2 * pulls[0] - 0.12 * pulls[2] + state.tilt, 0.12), 1.45);
     var cy = Math.cos(yaw), sy = Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt);
     // same sums as the vertex shader, for fitting and for placing the labels
-    function project(x, y, z) {
-      var q = sy * x + cy * y, w = 1 + PERSPECTIVE * (q * ct - z * st);
+    function project(x, y, z, persp) {
+      var q = sy * x + cy * y, w = 1 + persp * (q * ct - z * st);
       return [(cy * x - sy * y) / w, (z * ct + q * st) / w];
     }
     // Fit the circle the model turns in, not the model, so dragging it round
     // doesn't make it grow and shrink.
-    function frame(radius, heights, gutter) {
+    function frame(v, heights, gutter) {
       var lo = [1e9, 1e9], hi = [-1e9, -1e9];
       for (var a = 0; a < 24; a++) {
-        var x = radius * Math.cos(a * Math.PI / 12), y = radius * Math.sin(a * Math.PI / 12);
+        var x = v.r * Math.cos(a * Math.PI / 12), y = v.r * Math.sin(a * Math.PI / 12);
         heights.forEach(function (z) {
-          var s = project(x, y, z);
+          var s = project(x, y, z, v.persp);
           for (var k = 0; k < 2; k++) { lo[k] = Math.min(lo[k], s[k]); hi[k] = Math.max(hi[k], s[k]); }
         });
       }
-      var scale = Math.min((size.w - gutter) / (hi[0] - lo[0]), (size.h - 12) / (hi[1] - lo[1]));
+      // a little clear of the canvas edges, which fade out (see the CSS mask)
+      var scale = Math.min((size.w - gutter) * 0.95 / (hi[0] - lo[0]), size.h * 0.92 / (hi[1] - lo[1]));
       return { scale: scale, x: (size.w - gutter) / 2 - scale * (lo[0] + hi[0]) / 2, y: size.h / 2 + scale * (lo[1] + hi[1]) / 2 };
     }
 
     var gateMid = (1.06 + 5 * GAP * open) / 2;    // turn about the middle of the stack
-    var gateHeights = [];
-    LEVEL_Z.forEach(function (z, level) {
-      gateHeights.push(z[0] + level * GAP * open - gateMid, z[1] + level * GAP * open - gateMid);
-    });
-    var near = frame(GATE.r, gateHeights, Math.min(124, size.w * 0.29));   // leaves room for the layer names
-    var far = frame(CHIP.r, [CHIP.zs[0] - CHIP.mid, CHIP.zs[1] - CHIP.mid], 0);
-    var scale = Math.exp(mix(Math.log(near.scale), Math.log(far.scale), wide));
-    var ox = mix(near.x, far.x, wide), oy = mix(near.y, far.y, wide);
-    var origin = [mix(GATE.x, CHIP.x, wide), mix(GATE.y, CHIP.y, wide), mix(gateMid, CHIP.mid, wide)];
+    VIEWS[0].mid = gateMid;
+    var step = Math.min(2, Math.floor(pulls[0] + pulls[1] + pulls[2]));
+    var t = pulls[step], from = VIEWS[step], to = VIEWS[step + 1];
+    function fitted(v, i) {
+      if (i) return frame(v, [v.zs[0] - v.mid, v.zs[1] - v.mid], 0);
+      var heights = [];
+      LEVEL_Z.forEach(function (z, level) {
+        heights.push(z[0] + level * GAP * open - gateMid, z[1] + level * GAP * open - gateMid);
+      });
+      return frame(v, heights, Math.min(124, size.w * 0.29));   // leaves room for the layer names
+    }
+    var a = fitted(from, step), b = fitted(to, step + 1);
+    var scale = grow(a.scale, b.scale, t);
+    // the centre moves in step with how much the view has widened
+    var k = (grow(from.r, to.r, t) - from.r) / (to.r - from.r);
+    var ox = mix(a.x, b.x, t), oy = mix(a.y, b.y, t);
+    var origin = [mix(from.x, to.x, k), mix(from.y, to.y, k), mix(from.mid, to.mid, k)];
+    var persp = grow(from.persp, to.persp, t), depth = grow(from.depth, to.depth, t);
     // where a point of the model (micrometres) lands on the canvas (pixels)
     function screen(x, y, z) {
-      var s = project(x - origin[0], y - origin[1], z - origin[2]);
+      var s = project(x - origin[0], y - origin[1], z - origin[2], persp);
       return [ox + scale * s[0], oy - scale * s[1]];
     }
 
     // each piece's height above its place, and how solid it is
     pieces.forEach(function (m) {
-      if (m.kind === "gate") { m.lift = m.n * GAP * open; m.alpha = 1; return; }
-      // cells arrive one after another, then the wires
-      var start = m.kind === "cell" ? 0.52 + 0.04 * m.n : 0.8 + 0.02 * m.n;
-      m.alpha = ease(start, start + (m.kind === "cell" ? 0.12 : 0.08), p);
-      m.lift = (1 - m.alpha) * 1.4;
+      if (m.level !== undefined) { m.lift = m.level * GAP * open; m.alpha = 1; }
+      else { m.alpha = m.show(p); m.lift = (1 - m.alpha) * m.fall; }
+      if (m.fine && scale < 0.45) m.alpha = 0;   // smaller than a few pixels from here
+      m.edged = !m.fine || scale > 6;            // outlines only where they can be told apart
     });
 
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -401,9 +526,10 @@
     gl.uniform4f(at.turn, cy, sy, ct, st);
     gl.uniform4f(at.fit, 2 * scale / size.w, 2 * scale / size.h, 2 * ox / size.w - 1, 1 - 2 * oy / size.h);
     gl.uniform3f(at.origin, origin[0], origin[1], origin[2]);
-    function pass(m, buf, mode, outline) {
+    gl.uniform2f(at.lens, persp, depth);
+    function pass(m, buf, mode, outline, alpha) {
       gl.uniform1f(at.lift, m.lift);
-      gl.uniform1f(at.alpha, m.alpha);
+      gl.uniform1f(at.alpha, alpha);
       gl.uniform1f(at.outline, outline);
       gl.uniform1f(at.bias, outline * 0.0012);
       gl.bindBuffer(gl.ARRAY_BUFFER, buf.b);
@@ -412,17 +538,25 @@
       gl.vertexAttribPointer(at.c, 3, gl.FLOAT, false, 36, 24);
       gl.drawArrays(mode, 0, buf.count);
     }
-    pieces.forEach(function (m) { if (m.alpha === 1) pass(m, m.faces, gl.TRIANGLES, 0); });
+    pieces.forEach(function (m) { if (m.alpha === 1 && !m.glass) pass(m, m.faces, gl.TRIANGLES, 0, 1); });
     pieces.forEach(function (m) {
-      if (m.alpha <= 0 || m.alpha === 1) return;
+      if (m.alpha <= 0 || m.alpha === 1 || m.glass) return;
       // a piece that is fading in: lay down its shape first, so its hidden
       // faces don't show through its front ones
       gl.colorMask(false, false, false, false);
-      pass(m, m.faces, gl.TRIANGLES, 0);
+      pass(m, m.faces, gl.TRIANGLES, 0, m.alpha);
       gl.colorMask(true, true, true, true);
-      pass(m, m.faces, gl.TRIANGLES, 0);
+      pass(m, m.faces, gl.TRIANGLES, 0, m.alpha);
     });
-    pieces.forEach(function (m) { if (m.alpha > 0) pass(m, m.edges, gl.LINES, 1); });
+    pieces.forEach(function (m) { if (m.alpha > 0 && m.edged && !m.glass) pass(m, m.edges, gl.LINES, 1, m.alpha); });
+    // glass goes on last and leaves no depth behind, so what is inside shows through
+    gl.depthMask(false);
+    pieces.forEach(function (m) {
+      if (!m.glass || m.alpha <= 0) return;
+      pass(m, m.faces, gl.TRIANGLES, 0, m.alpha * m.glass);
+      pass(m, m.edges, gl.LINES, 1, m.alpha);
+    });
+    gl.depthMask(true);
 
     function place(el, at) { el.style.transform = "translate(" + at[0].toFixed(1) + "px," + at[1].toFixed(1) + "px)"; }
     // layer names line up just right of the gate's rightmost corner
@@ -434,15 +568,16 @@
     });
     tags.forEach(function (el, level) {
       var z = LEVEL_Z[level];
-      place(el, [right + 18, screen(GATE.x, GATE.y, (z[0] + z[1]) / 2 + level * GAP * open)[1]]);
+      place(el, [right + 18, screen(VIEWS[0].x, VIEWS[0].y, (z[0] + z[1]) / 2 + level * GAP * open)[1]]);
     });
-    // pin names sit on the gate's metal, cell names on top of the wiring
+    // every other name sits on the point of the model its data-x, y and z give
     marks.forEach(function (el) {
       place(el, screen(el.dataset.x / 1000, el.dataset.y / 1000, el.dataset.z ? +el.dataset.z : 1.46 + 5 * GAP * open));
     });
     root.classList.toggle("is-open", open > 0.45);
-    root.classList.toggle("is-wide", wide > 0.06);
-    root.classList.toggle("is-built", p > 0.96);
+    root.classList.toggle("is-wide", pulls[0] > 0.06);
+    root.classList.toggle("is-built", p > 0.5 && pulls[1] < 0.06);
+    root.classList.toggle("is-die", pulls[1] > 0.92 && pulls[2] < 0.08);
   }
 
   function resize() {
@@ -462,23 +597,26 @@
 
   /* ----- scroll tells the story ----- */
   function onScroll() {
-    // The hero is pinned (position: sticky) for a scroll runway whose length
-    // is set in CSS (.hero::after). Finish at 80% of it, so the finished
-    // circuit is held on screen for a beat before the page moves on.
-    var runway = hero.offsetHeight - pin.offsetHeight, p;
+    var p, runway = hero.offsetHeight - pin.offsetHeight, travel = track.offsetHeight - root.offsetHeight;
     if (runway > 120) {
-      p = window.scrollY / (runway * 0.8);
+      // Wide screens: the whole hero is pinned (position: sticky) for a
+      // scroll runway whose length is set in CSS (.hero::after). Finish at
+      // 85% of it, so the packaged chip is held on screen for a beat.
+      p = window.scrollY / (runway * 0.85);
+    } else if (travel > 120) {
+      // Phones and tablets: only the model is pinned, inside its own runway
+      // (.circuit__track::after).
+      p = (parseFloat(getComputedStyle(root).top) - track.getBoundingClientRect().top) / (travel * 0.9);
     } else {
-      // Phones and tablets: the model sits under the text and nothing is
-      // pinned, so the story plays as it rises from the bottom of the screen
-      // to a little above the middle.
+      // Nothing is pinned (a very short screen): the story plays as the
+      // model rises from the bottom of the screen to a little above the middle.
       var box = view.getBoundingClientRect(), vh = window.innerHeight;
       var middle = box.top + box.height / 2;
-      var from = Math.min(vh * 0.95, middle + window.scrollY);
-      p = (from - middle) / Math.max(from - vh * 0.4, vh * 0.25);
+      var start = Math.min(vh * 0.95, middle + window.scrollY);
+      p = (start - middle) / Math.max(start - vh * 0.4, vh * 0.25);
     }
     p = Math.min(Math.max(p, 0), 1);
-    hint.style.opacity = String(1 - Math.min(p * 5, 1));
+    hint.style.opacity = String(1 - Math.min(p * 8, 1));
     if (p === state.p) return;
     state.p = p;
     draw();
@@ -515,7 +653,7 @@
     draw();
   });
 
-  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(view);
+  if ("ResizeObserver" in window) new ResizeObserver(function () { resize(); if (!reduceMotion) onScroll(); }).observe(view);
   else window.addEventListener("resize", resize);
   resize();
 })();

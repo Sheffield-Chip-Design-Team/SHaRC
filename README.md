@@ -17,7 +17,7 @@ sitemap.xml             the three pages, for search engines
 google08ed…html         proves ownership to Google Search Console; do not delete or edit
 assets/css/style.css    styles (palette + type defined in BRANDING.md)
 assets/js/main.js       nav, scroll reveals, counters
-assets/js/circuit3d.js  the 3D gate and ring oscillator in the hero (WebGL, no libraries)
+assets/js/circuit3d.js  the 3D model in the hero, from one gate to a packaged chip (WebGL, no libraries)
 assets/brand/           SVG logo colourways (master uses currentColor)
 assets/img/logos/       original high-res PNG logos
 assets/fonts/           Source Sans 3 and JetBrains Mono, hosted here (no Google Fonts)
