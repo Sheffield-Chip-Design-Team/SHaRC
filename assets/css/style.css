@@ -187,7 +187,14 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .circuit__port { translate: -100% -50%; color: var(--orange); }
 .circuit.is-wide .circuit__pin { opacity: 0; }
 .circuit.is-built .circuit__cell, .circuit.is-built .circuit__port { opacity: 1; }
-.circuit figcaption { margin-top: .6rem; font-size: .92rem; line-height: 1.45; color: var(--muted); }
+/* The caption sits on a soft-edged patch of the page colour, so the dashed
+   background lines fade out before they reach the words instead of running
+   through them. */
+.circuit figcaption {
+  position: relative; margin: .6rem -.5rem 0; padding: .3rem .5rem .4rem;
+  font-size: .92rem; line-height: 1.45; color: var(--muted);
+  background: var(--navy); border-radius: 8px; box-shadow: 0 0 10px 6px var(--navy);
+}
 .circuit__name, .circuit__credit { display: block; }
 .circuit__credit { font-size: .8rem; }
 .circuit__credit a { text-decoration: underline; text-underline-offset: 2px; }
