@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- "js" lets the styles hide sections until main.js fades them in; without scripts, or if
+     main.js fails to load, everything simply shows -->
+<script>document.documentElement.classList.add("js");</script>
 <title>SHaRC | Sheffield Hardware and Reconfigurable Computing</title>
 <meta name="description" content="SHaRC is the University of Sheffield's student-led chip design group. Students design, verify and tape out real chips, from first FPGA to working silicon.">
 <link rel="canonical" href="https://sheffield-chip-design-team.github.io/SHaRC/">
@@ -45,7 +48,7 @@
 <!-- fonts are served from this site (assets/fonts), not from Google -->
 <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
-<link rel="stylesheet" href="assets/css/style.css?v=2027-01-01">
+<link rel="stylesheet" href="assets/css/style.css?v=2027-01-02">
 </head>
 <body>
 
@@ -156,10 +159,10 @@
   </div>
 
   <div class="stats reveal" id="stats">
-    <div class="stat"><span class="stat__n" data-count="6">0</span><span class="stat__l">designs taped out on real silicon</span></div>
-    <div class="stat"><span class="stat__n" data-count="126">0</span><span class="stat__l">at the UK's first Tiny Tapeout workshop</span></div>
-    <div class="stat"><span class="stat__n" data-count="52">0</span><span class="stat__l">members across 8 projects</span></div>
-    <div class="stat"><span class="stat__n" data-count="12">0</span><span class="stat__l">partner organisations</span></div>
+    <div class="stat"><span class="stat__n" data-count="6">6</span><span class="stat__l">designs taped out on real silicon</span></div>
+    <div class="stat"><span class="stat__n" data-count="126">126</span><span class="stat__l">at the UK's first Tiny Tapeout workshop</span></div>
+    <div class="stat"><span class="stat__n" data-count="52">52</span><span class="stat__l">members across 8 projects</span></div>
+    <div class="stat"><span class="stat__n" data-count="12">12</span><span class="stat__l">partner organisations</span></div>
   </div>
   </div>
 </section>
@@ -281,13 +284,13 @@
       <h3>The TinyTapeStation</h3>
       <p>In summer 2024, five Sheffield electronics students set out to recreate a video game system
       from the gate level up. The result is SHaRC's premier ASIC: an RS-funded,
-      <strong>open-source retro gaming chip</strong> manufactured on Tiny Tapeout 10, with a cocotb
+      <strong>open-source retro gaming chip</strong> manufactured on Tiny Tapeout SKY 25b, with a cocotb
       verification flow, an interactive
       <a href="https://github.com/Sheffield-Chip-Design-Team/TTS-GLS-Demo" target="_blank" rel="noopener">gate-level 3D demo</a>,
       and a feature on
       <a href="https://www.rs-online.com/designspark/the-tiny-tapestation-sharcs-open-source-asic-for-retro-gaming" target="_blank" rel="noopener">RS DesignSpark</a>.</p>
       <div class="taglist mono">
-        <span>Tiny Tapeout 10</span><span>Verilog · cocotb</span><span>RS Components funded</span><span>16 members</span>
+        <span>Tiny Tapeout SKY 25b</span><span>Verilog · cocotb</span><span>RS Components funded</span><span>16 members</span>
       </div>
     </div>
     <div class="flagship__links">
@@ -329,7 +332,7 @@
   <div class="section__head reveal">
     <p class="kicker mono">// on real silicon</p>
     <h2>Six designs. Two foundries. <span class="grad">Real chips.</span></h2>
-    <p class="section__lede">Every one of these was designed by students and manufactured on a
+    <p class="section__lede">Every one of these was designed by students and taped out on a
     multi-project wafer through <a href="https://tinytapeout.com" target="_blank" rel="noopener">Tiny Tapeout</a>,
     on the open-source SkyWater SKY130 and GlobalFoundries GF180MCU process design kits.</p>
   </div>
@@ -357,68 +360,124 @@
   <div class="grid grid--3 fab reveal">
 
     <article class="die" style="--dc:#FEA23A">
+      <figure class="die__layout">
+        <a href="assets/img/tapeouts/tinytapestation.webp" target="_blank" rel="noopener" aria-label="Open the TinyTapeStation layout at full size">
+          <img src="assets/img/tapeouts/tinytapestation-720.webp" width="720" height="491" loading="lazy" decoding="async"
+               alt="Chip layout of TinyTapeStation: dense logic across the whole chip, crossed by evenly spaced vertical power straps"></a>
+        <figcaption class="mono">335 × 226 µm</figcaption>
+      </figure>
       <span class="die__pdk mono">SKY130A</span>
       <h3>TinyTapeStation</h3>
       <p class="die__sub">Retro game console ASIC</p>
       <p class="die__desc">PPU, APU, sprite engine and a built-in dragon mini-game, with NES controller input.
           The flagship: a video game system recreated from the gate level.</p>
-      <p class="die__meta mono">TT10 → ttsky25b · 2×2 tiles · 25 MHz · Verilog</p>
-      <a class="die__repo mono" href="https://github.com/Sheffield-Chip-Design-Team/TinyTapeStation" target="_blank" rel="noopener" aria-label="TinyTapeStation repository on GitHub">repo →</a>
+      <p class="die__meta mono">TTSKY25b · 2×2 tiles · 25 MHz · Verilog</p>
+      <p class="die__links mono">
+        <a href="https://github.com/Sheffield-Chip-Design-Team/TinyTapeStation" target="_blank" rel="noopener" aria-label="TinyTapeStation repository on GitHub">repo →</a>
+        <a href="https://github.com/Sheffield-Chip-Design-Team/TinyTapeStation#layout" target="_blank" rel="noopener" aria-label="TinyTapeStation layout, layer by layer, on GitHub">every layer →</a>
+      </p>
     </article>
 
     <article class="die" style="--dc:#6CCCD8">
+      <figure class="die__layout">
+        <a href="assets/img/tapeouts/vga-demo.webp" target="_blank" rel="noopener" aria-label="Open the SHaRC VGA Demo layout at full size">
+          <img src="assets/img/tapeouts/vga-demo-720.webp" width="720" height="491" loading="lazy" decoding="async"
+               alt="Chip layout of SHaRC VGA Demo: dense logic across the whole chip with three busy areas of wiring, crossed by evenly spaced vertical power straps"></a>
+        <figcaption class="mono">335 × 226 µm</figcaption>
+      </figure>
       <span class="die__pdk mono">SKY130A</span>
       <h3>SHaRC VGA Demo</h3>
       <p class="die__sub">Demoscene chip</p>
       <p class="die__desc">Our logo, drawn live over VGA by dedicated silicon: palette, sync generator and
           bitmap ROM. Art you can probe with an oscilloscope.</p>
-      <p class="die__meta mono">ttsky26a · 2×2 tiles · 25 MHz · Verilog</p>
-      <a class="die__repo mono" href="https://github.com/Sheffield-Chip-Design-Team/tiny-demoscene" target="_blank" rel="noopener" aria-label="SHaRC VGA Demo repository on GitHub">repo →</a>
+      <p class="die__meta mono">TTSKY26b · 2×2 tiles · 25 MHz · Verilog</p>
+      <p class="die__links mono">
+        <a href="https://github.com/Sheffield-Chip-Design-Team/tiny-demoscene" target="_blank" rel="noopener" aria-label="SHaRC VGA Demo repository on GitHub">repo →</a>
+        <a href="https://github.com/Sheffield-Chip-Design-Team/tiny-demoscene#layout" target="_blank" rel="noopener" aria-label="SHaRC VGA Demo layout, layer by layer, on GitHub">every layer →</a>
+      </p>
     </article>
 
     <article class="die" style="--dc:#7DA3E8">
+      <figure class="die__layout">
+        <a href="assets/img/tapeouts/retro-pad.webp" target="_blank" rel="noopener" aria-label="Open the SNES/NES Receiver layout at full size">
+          <img src="assets/img/tapeouts/retro-pad-720.webp" width="720" height="504" loading="lazy" decoding="async"
+               alt="Chip layout of SNES/NES Receiver: logic in the upper two thirds and filler cells below, crossed by evenly spaced vertical power straps"></a>
+        <figcaption class="mono">161 × 112 µm, with its test harness</figcaption>
+      </figure>
       <span class="die__pdk mono">SKY130</span>
       <h3>SNES/NES Receiver</h3>
       <p class="die__sub">RISC-V game-pad peripheral</p>
       <p class="die__desc">Reads button states from SNES and NES controllers as a memory-mapped peripheral for
           the TinyQV RISC-V CPU. Our RISC-V peripheral competition entry.</p>
-      <p class="die__meta mono">ttsky25a · 1×1 tile · 64 MHz · Verilog</p>
-      <a class="die__repo mono" href="https://github.com/Sheffield-Chip-Design-Team/retro-pad-rv-peripheral" target="_blank" rel="noopener" aria-label="SNES/NES Receiver repository on GitHub">repo →</a>
+      <p class="die__meta mono">TTSKY25a · 1×1 tile · 64 MHz · Verilog</p>
+      <p class="die__links mono">
+        <a href="https://github.com/Sheffield-Chip-Design-Team/retro-pad-rv-peripheral" target="_blank" rel="noopener" aria-label="SNES/NES Receiver repository on GitHub">repo →</a>
+        <a href="https://github.com/Sheffield-Chip-Design-Team/retro-pad-rv-peripheral#layout" target="_blank" rel="noopener" aria-label="SNES/NES Receiver layout, layer by layer, on GitHub">every layer →</a>
+      </p>
     </article>
 
     <article class="die" style="--dc:#9ADBE8">
+      <figure class="die__layout">
+        <a href="assets/img/tapeouts/bss-uart.webp" target="_blank" rel="noopener" aria-label="Open the BSS UART layout at full size">
+          <img src="assets/img/tapeouts/bss-uart-720.webp" width="720" height="504" loading="lazy" decoding="async"
+               alt="Chip layout of BSS UART: dense wiring over most of the tile and empty rows at the lower left, crossed by evenly spaced vertical power straps"></a>
+        <figcaption class="mono">161 × 112 µm</figcaption>
+      </figure>
       <span class="die__pdk mono">SKY130A</span>
       <h3>BSS UART</h3>
       <p class="die__sub">Serial IP test chip</p>
       <p class="die__desc">The Byte-Sized Serial UART: SHaRC's in-house UART IP with TX, RX and FIFO,
-          proven in silicon so other projects can reuse it with confidence.</p>
-      <p class="die__meta mono">ttsky26a · 1×1 tile · 64 MHz · Verilog</p>
-      <a class="die__repo mono" href="https://github.com/Sheffield-Chip-Design-Team/tiny-uart-test" target="_blank" rel="noopener" aria-label="BSS UART repository on GitHub">repo →</a>
+          taped out on its own test chip so other projects can reuse it.</p>
+      <p class="die__meta mono">TTSKY26b · 1×1 tile · 64 MHz · Verilog</p>
+      <p class="die__links mono">
+        <a href="https://github.com/Sheffield-Chip-Design-Team/tiny-uart-test" target="_blank" rel="noopener" aria-label="BSS UART repository on GitHub">repo →</a>
+        <a href="https://github.com/Sheffield-Chip-Design-Team/tiny-uart-test#layout" target="_blank" rel="noopener" aria-label="BSS UART layout, layer by layer, on GitHub">every layer →</a>
+      </p>
     </article>
 
     <article class="die" style="--dc:#6CCCD8">
+      <figure class="die__layout">
+        <a href="assets/img/tapeouts/spi-memory-test.webp" target="_blank" rel="noopener" aria-label="Open the SPI Memory Test layout at full size">
+          <img src="assets/img/tapeouts/spi-memory-test-720.webp" width="720" height="504" loading="lazy" decoding="async"
+               alt="Chip layout of SPI Memory Test: logic in the upper two thirds and filler cells below, crossed by evenly spaced vertical power straps"></a>
+        <figcaption class="mono">161 × 112 µm</figcaption>
+      </figure>
       <span class="die__pdk mono">SKY130A</span>
       <h3>SPI Memory Test</h3>
       <p class="die__sub">Memory controller tile</p>
       <p class="die__desc">SPI RAM reader with VGA timing output: the test vehicle for SHaRC's SPI memory
           controller block, switchable between SPI and VGA modes on the same pins.</p>
-      <p class="die__meta mono">ttsky26a · 1×1 tile · 25 MHz · Verilog</p>
-      <a class="die__repo mono" href="https://github.com/Sheffield-Chip-Design-Team/tiny-spi-mem-ctrl-test" target="_blank" rel="noopener" aria-label="SPI Memory Test repository on GitHub">repo →</a>
+      <p class="die__meta mono">TTSKY26b · 1×1 tile · 25 MHz · Verilog</p>
+      <p class="die__links mono">
+        <a href="https://github.com/Sheffield-Chip-Design-Team/tiny-spi-mem-ctrl-test" target="_blank" rel="noopener" aria-label="SPI Memory Test repository on GitHub">repo →</a>
+        <a href="https://github.com/Sheffield-Chip-Design-Team/tiny-spi-mem-ctrl-test#layout" target="_blank" rel="noopener" aria-label="SPI Memory Test layout, layer by layer, on GitHub">every layer →</a>
+      </p>
     </article>
 
     <article class="die" style="--dc:#FEA23A">
+      <figure class="die__layout">
+        <a href="assets/img/tapeouts/spi-cpu.webp" target="_blank" rel="noopener" aria-label="Open the Super-Simple-SPI-CPU layout at full size">
+          <img src="assets/img/tapeouts/spi-cpu-720.webp" width="720" height="343" loading="lazy" decoding="async"
+               alt="Chip layout of Super-Simple-SPI-CPU: a wide tile with its logic packed to the right, crossed by evenly spaced vertical power straps"></a>
+        <figcaption class="mono">347 × 161 µm</figcaption>
+      </figure>
       <span class="die__pdk mono">GF180MCU</span>
       <h3>Super-Simple-SPI-CPU</h3>
       <p class="die__sub">4-bit CPU</p>
       <p class="die__desc">The Aeolus 4-bit CPU, loading its programs from QSPI flash. Our first chip on
           GlobalFoundries' 180&nbsp;nm open PDK, and the seed of the tetra-soc project.</p>
-      <p class="die__meta mono">ttgf0p2 · 1×1 tile · 30 MHz · Verilog</p>
-      <a class="die__repo mono" href="https://github.com/Sheffield-Chip-Design-Team/super-simple-spi-cpu" target="_blank" rel="noopener" aria-label="Super-Simple-SPI-CPU repository on GitHub">repo →</a>
+      <p class="die__meta mono">TTGF0p2 · 1×1 tile · 30 MHz · Verilog</p>
+      <p class="die__links mono">
+        <a href="https://github.com/Sheffield-Chip-Design-Team/super-simple-spi-cpu" target="_blank" rel="noopener" aria-label="Super-Simple-SPI-CPU repository on GitHub">repo →</a>
+        <a href="https://github.com/Sheffield-Chip-Design-Team/super-simple-spi-cpu#layout" target="_blank" rel="noopener" aria-label="Super-Simple-SPI-CPU layout, layer by layer, on GitHub">every layer →</a>
+      </p>
     </article>
 
   </div>
   <p class="section__note reveal">
-    Each Tiny Tapeout tile is roughly 160 × 100 µm of silicon. Small chip, real fab, full flow:
+    One Tiny Tapeout tile is roughly 160 × 110 µm of silicon in SKY130, and 350 × 160 µm in GF180MCU.
+    Colours in the layouts: cells grey, local wiring teal, then metal 1 to 4 in light grey, orange,
+    red and purple. Small chip, real fab, full flow:
     RTL, verification, hardening, sign-off, manufacture.
   </p>
 </section>
@@ -468,7 +527,7 @@
     <li class="timeline__item reveal">
       <span class="timeline__badge mono">6×</span>
       <div><h3>Six designs taped out</h3>
-      <p>Student designs manufactured on real silicon across five Tiny Tapeout shuttles and two open
+      <p>Student designs taped out across four Tiny Tapeout shuttles and two open
       PDKs (SkyWater SKY130 and GlobalFoundries GF180MCU), establishing Sheffield as the leading UK
       student society for chip design. <a href="#tapeouts">See the silicon ↑</a></p></div>
     </li>
@@ -738,10 +797,10 @@
       <a href="https://tinytapeout.com" target="_blank" rel="noopener">Tiny Tapeout</a>
     </nav>
   </div>
-  <p class="footer__fine mono">© <span id="year"></span> SHaRC · built by students who'd rather be writing Verilog</p>
+  <p class="footer__fine mono">© <span id="year">2026</span> SHaRC · built by students who'd rather be writing Verilog</p>
 </footer>
 
-<script src="assets/js/circuit3d.js?v=2027-01-01" defer></script>
-<script src="assets/js/main.js?v=2027-01-01" defer></script>
+<script src="assets/js/circuit3d.js?v=2027-01-02" defer></script>
+<script src="assets/js/main.js?v=2027-01-02" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
