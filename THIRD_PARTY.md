@@ -30,7 +30,8 @@ chip is put together; it is not a chip that was taped out.
   as a stack of every metal layer, and a seal ring. The sizes are typical, not
   taken from a real design.
 - **The package:** the size of a six-pin SOT-23 (2.9 × 1.6 × 1.1 mm body), with
-  a metal frame, 26 µm gold bond wires and a plastic body drawn see-through.
+  a metal frame, 26 µm gold bond wires and a black plastic body carrying the
+  SHaRC mark (drawn from `assets/brand/sharc-mark-lightblue.svg`).
   The dimensions are typical figures for that package style, from memory, not
   from a manufacturer's drawing.
 
