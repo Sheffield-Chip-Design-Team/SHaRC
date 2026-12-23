@@ -154,8 +154,9 @@
   if (track && !reduceMotion) {
     Array.prototype.slice.call(track.children).forEach(function (item) {
       var clone = item.cloneNode(true);
+      // hidden from screen readers here, so the copy can keep its alt text;
+      // blanking it made Bing report nine images without a description
       clone.setAttribute("aria-hidden", "true");
-      clone.querySelector("img").alt = "";
       track.appendChild(clone);
     });
   }
