@@ -16,12 +16,14 @@ events.html             every event, with photos
 sitemap.xml             the three pages, for search engines
 google08ed…html         proves ownership to Google Search Console; do not delete or edit
 assets/css/style.css    styles (palette + type defined in BRANDING.md)
-assets/js/main.js       nav, scroll reveals, counters, hero chip animation
+assets/js/main.js       nav, scroll reveals, counters
+assets/js/nand3d.js     the 3D NAND gate in the hero (WebGL, no libraries)
 assets/brand/           SVG logo colourways (master uses currentColor)
 assets/img/logos/       original high-res PNG logos
 assets/fonts/           Source Sans 3 and JetBrains Mono, hosted here (no Google Fonts)
 assets/img/projects/    chip layout renders, taken from the project repos
 BRANDING.md             brand guidelines
+THIRD_PARTY.md          sources and licences of the NAND gate layout
 ```
 
 The nav, footer and `<head>` are repeated in each page, so a change to one needs
