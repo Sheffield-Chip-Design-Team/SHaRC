@@ -26,6 +26,7 @@ The SHaRC mark is a **shark fin breaking a waterline that resolves into PCB trac
 - Clear space: keep a margin of at least 25% of the mark's width on all sides.
 - Minimum size: 24 px tall on screen; 8 mm in print. Below that, the via circles fill in.
 - Use **one colourway at a time**. Never apply gradients, outlines, shadows or rotation to the mark.
+- On the website the mark is always the light blue colourway (nav, footer and join section), because every page is dark.
 - Don't redraw, stretch, or place the mark on low-contrast or busy backgrounds.
 - The fin always points **right** (forward). Never mirror it.
 
@@ -43,6 +44,15 @@ SHaRC's palette comes from the logo itself, anchored by a deep "silicon" navy. T
 | **Abyss Navy** | `#0B0F1A` | Dark surface colour (website background) |
 | **Silicon Slate** | `#101828` | Raised dark surface / cards |
 | **Wave White** | `#F4F7FB` | Light surface / body text on dark |
+
+### On-dark tints (website only)
+
+Two lighter tints exist because the core colours are too dark for small text on Abyss Navy. Use them only on dark surfaces, and only where the core colour fails contrast:
+
+| Name | Hex | Role |
+|---|---|---|
+| Blue, on dark | `#7DA3E8` | SHaRC Blue for labels and card accents on dark (7:1 on Abyss Navy; `#4B71B8` is 3.7:1) |
+| Violet, on dark | `#A78BFA` | End of the headline gradient and the chip's standard-cell layer (7:1 on Abyss Navy) |
 
 ### University bridge colours
 
@@ -84,7 +94,7 @@ Both are free via Google Fonts. Headings are set tight (line-height ≈ 1.05, le
 
 ## 5. Voice
 
-- **Confident, concrete, generous.** We say "we taped out three chips", not "we are passionate about innovation".
+- **Confident, concrete, generous.** We say "we taped out six chips", not "we are passionate about innovation".
 - Plain English first, precise jargon second — explain acronyms once (ASIC, RTL, FPGA).
 - Always student-led: "members design, verify and tape out".
 
