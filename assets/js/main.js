@@ -160,17 +160,25 @@
     });
   }
 
-  /* ----- tapeout gallery: flip cards ----- */
-  document.querySelectorAll(".die").forEach(function (die) {
-    function flip() { die.classList.toggle("is-flipped"); }
-    die.addEventListener("click", function (e) {
-      if (e.target.closest("a")) return; // let repo links work
-      flip();
+  /* ----- pause/play for looping animations (WCAG 2.2.2) -----
+     The button only exists on pages that have looping motion. The choice is
+     remembered, so it also holds on the next visit. */
+  var motion = document.getElementById("motionToggle");
+  if (motion) {
+    var root = document.documentElement;
+    var setPaused = function (paused) {
+      root.classList.toggle("motion-paused", paused);
+      motion.setAttribute("aria-pressed", String(paused));
+    };
+    var saved = false;
+    try { saved = window.localStorage.getItem("sharc-motion") === "paused"; } catch (e) { /* storage blocked */ }
+    setPaused(saved);
+    motion.addEventListener("click", function () {
+      var paused = !root.classList.contains("motion-paused");
+      setPaused(paused);
+      try { window.localStorage.setItem("sharc-motion", paused ? "paused" : "playing"); } catch (e) { /* storage blocked */ }
     });
-    die.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
-    });
-  });
+  }
 
   /* ----- footer year ----- */
   var year = document.getElementById("year");

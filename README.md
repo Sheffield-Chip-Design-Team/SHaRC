@@ -12,17 +12,25 @@ Plain HTML, CSS and vanilla JavaScript — no build step, no dependencies. GitHu
 index.html              home page: highlights of everything below
 projects.html           every project team in detail, the silicon library, competitions
 events.html             every event, with photos
+404.html                shown for any address that doesn't exist
+sitemap.xml             the three pages, for search engines
 assets/css/style.css    styles (palette + type defined in BRANDING.md)
 assets/js/main.js       nav, scroll reveals, counters, hero chip animation
 assets/brand/           SVG logo colourways (master uses currentColor)
 assets/img/logos/       original high-res PNG logos
+assets/fonts/           Source Sans 3 and JetBrains Mono, hosted here (no Google Fonts)
 assets/img/projects/    chip layout renders, taken from the project repos
 BRANDING.md             brand guidelines
 ```
 
 The nav, footer and `<head>` are repeated in each page, so a change to one needs
-making in all three. When CSS or JS changes, bump the `?v=` on the stylesheet and
+making in all four (the three pages and `404.html`). When CSS or JS changes, bump the `?v=` on the stylesheet and
 script links in every page so browsers don't pair new HTML with a cached old file.
+
+If the site moves to its own domain, three things carry the current address and need
+changing: the `<base href="/SHaRC/">` in `404.html`, the URLs in `sitemap.xml`, and the
+canonical, Open Graph and organisation-data URLs in each page's `<head>`. Add a new page to
+`sitemap.xml` when you create it.
 
 ## Local development
 

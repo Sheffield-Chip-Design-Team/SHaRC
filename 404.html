@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | SHaRC</title>
+<meta name="robots" content="noindex">
+<!-- this page is served for any missing address, at any depth, so every link is resolved from the site root.
+     Change this if the site moves to its own domain. -->
+<base href="/SHaRC/">
+<meta name="theme-color" content="#0B0F1A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<!-- fonts are served from this site (assets/fonts), not from Google -->
+<link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
+<link rel="stylesheet" href="assets/css/style.css?v=2026-12-26">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="./" aria-label="SHaRC home">
+    <img src="assets/brand/sharc-mark-lightblue.svg" alt="" width="40" height="42">
+    <span>SHaRC</span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="./#about">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="./#tapeouts">Tapeouts</a>
+    <a href="./#achievements">Achievements</a>
+    <a href="events.html">Events</a>
+    <a href="./#partners">Partners</a>
+    <a href="./#contact">Contact</a>
+    <a class="btn btn--small btn--accent" href="./#join">Join us</a>
+  </nav>
+  <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="main">
+
+<section class="section page-head notfound">
+  <div class="section__head reveal">
+    <p class="kicker mono">// error 404</p>
+    <h1>This page didn't make it to <span class="grad">tapeout</span></h1>
+    <p class="section__lede">The address may be mistyped, or the page may have moved. Everything on the
+    site is one click from here.</p>
+    <div class="hero__cta">
+      <a class="btn btn--accent" href="./">Go to the home page</a>
+      <a class="btn btn--ghost" href="projects.html">Projects</a>
+      <a class="btn btn--ghost" href="events.html">Events</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img src="assets/brand/sharc-mark-lightblue.svg" alt="" width="34" height="36">
+      <div>
+        <strong>SHaRC</strong><br>
+        <span>Sheffield Hardware and Reconfigurable Computing</span><br>
+        <span>School of Electrical and Electronic Engineering</span><br>
+        <span>University of Sheffield</span>
+      </div>
+    </div>
+    <nav class="footer__links" aria-label="Contact and social">
+      <span>Contact us on</span>
+      <a href="https://www.linkedin.com/company/sharc-sheffield" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/sharc_sheffield/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://github.com/Sheffield-Chip-Design-Team" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://tinytapeout.com" target="_blank" rel="noopener">Tiny Tapeout</a>
+    </nav>
+  </div>
+  <p class="footer__fine mono">© <span id="year"></span> SHaRC · built by students who'd rather be writing Verilog</p>
+</footer>
+
+<script src="assets/js/main.js?v=2026-12-26" defer></script>
+</body>
+</html>
