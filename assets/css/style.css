@@ -132,8 +132,8 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   padding-top: 5.5rem;
 }
 /* scroll runway: in-flow space (sticky can't travel into padding) that keeps
-   the pinned hero on screen while the chip explosion plays. Kept under one
-   screen so content starts soon after; main.js reads this height, so the
+   the pinned hero on screen while the NAND gate comes apart. Kept under one
+   screen so content starts soon after; nand3d.js reads this height, so the
    animation always fits whatever is set here */
 .hero::after { content: ""; display: block; height: 80svh; }
 .traces path {
@@ -153,41 +153,36 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.6rem; }
 .hero__scroll { margin-top: 3rem; color: var(--muted); font-size: .78rem; letter-spacing: .08em; }
 
-/* exploded chip */
-.hero__chip { position: relative; }
-.chip { width: 100%; height: auto; overflow: visible; }
-.chip__layer { will-change: transform, opacity; }
-/* static fan so the stack reads as exploded even without JS/motion */
-.chip__layer[data-depth="1"] { transform: translateY(-44px); }
-.chip__layer[data-depth="2"] { transform: translateY(-88px); }
-.chip__layer[data-depth="3"] { transform: translateY(-132px); }
-.chip__layer[data-depth="4"] { transform: translateY(-176px); }
-.chip__layer .chip__tag { opacity: 0; transition: opacity .4s ease; }
-.chip__layer[data-depth="0"] .chip__tag, .chip__layer.is-tagged .chip__tag { opacity: 1; }
-/* each layer gets its own hue so the exploded stack reads at a glance:
-   package neutral, die blue, metal teal, cells violet, transistor orange */
-.lay { stroke-width: 1.5; }
-.lay--pkg   { fill: #1d2638; stroke: #4a5a7c; }
-.lay--die   { fill: #20304d; stroke: #6f95d8; }
-.lay--metal { fill: rgba(26,56,66,.6); stroke: #4fb9c9; }
-.lay--cells { fill: rgba(46,38,77,.55); stroke: #8f78e8; }
-.lay--deep  { fill: rgba(40,28,16,.7); stroke: rgba(254,162,58,.55); }
-.pins rect { fill: #4a5a7c; }
-.dot { fill: var(--orange); }
-.block { fill: rgba(108,204,216,.16); stroke: var(--lblue); stroke-width: 1; }
-.route path { fill: none; stroke: var(--lblue); stroke-width: 2.4; stroke-dasharray: 6 7; animation: traceflow 18s linear infinite; }
-.route circle { fill: none; stroke: var(--lblue); stroke-width: 2; }
-.cells rect { fill: rgba(154,120,255,.32); stroke: #a78bfa; stroke-width: .8; }
-.schem path { fill: none; stroke: var(--orange); stroke-width: 2.4; }
-.schem circle { fill: var(--orange); }
-.chip__tag { font-family: var(--mono); font-size: 13px; text-anchor: start; letter-spacing: .06em; }
-.chip__blk { font-family: var(--mono); fill: #9fc4ee; font-size: 11px; font-weight: 600; text-anchor: middle; }
-.chip__layer[data-depth="0"] .chip__tag { fill: #98a6c0; }
-.chip__layer[data-depth="1"] .chip__tag { fill: #88abe8; }
-.chip__layer[data-depth="2"] .chip__tag { fill: #6cccd8; }
-.chip__layer[data-depth="3"] .chip__tag { fill: #b39dfa; }
-.chip__layer[data-depth="4"] .chip__tag { fill: #feb35e; }
-.chip__die { fill: var(--lblue); font-size: 15px; font-weight: 700; text-anchor: middle; }
+/* 3D NAND gate (nand3d.js) */
+.nand { margin: 0; min-width: 0; }
+.nand__view { position: relative; aspect-ratio: 1; max-height: 66svh; width: 100%; }
+.nand__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* pan-y: a finger moving up or down still scrolls the page */
+.nand canvas { display: none; position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.nand canvas:active { cursor: grabbing; }
+.nand__labels, .nand__drag { display: none; }
+.nand.is-live canvas, .nand.is-live .nand__labels { display: block; }
+.nand.is-live .nand__drag { display: inline; }
+.nand.is-live .nand__still { display: none; }
+.nand__labels { position: absolute; inset: 0; pointer-events: none; }
+.nand__tag, .nand__pin { position: absolute; left: 0; top: 0; line-height: 1; white-space: nowrap; }
+.nand__tag { margin-top: -.5em; font-size: .82rem; letter-spacing: .04em; opacity: 0; transition: opacity .3s ease; }
+.nand.is-open .nand__tag { opacity: 1; }
+/* names match the layer colours in nand3d.js, lightened where text needs it */
+.nand__tag:nth-child(1) { color: #98a6c0; }
+.nand__tag:nth-child(2) { color: #88abe8; }
+.nand__tag:nth-child(3) { color: #feb35e; }
+.nand__tag:nth-child(4) { color: #b39dfa; }
+.nand__tag:nth-child(5) { color: #c9d3e4; }
+.nand__tag:nth-child(6) { color: #6cccd8; }
+.nand__pin {
+  margin: -.8em 0 0 -.8em; width: 1.6em; line-height: 1.6; text-align: center;
+  font-size: .72rem; font-weight: 700; color: var(--white); background: rgba(11,15,26,.82); border-radius: 4px;
+}
+.nand figcaption { margin-top: .6rem; font-size: .92rem; line-height: 1.45; color: var(--muted); }
+.nand__name, .nand__credit { display: block; }
+.nand__credit { font-size: .8rem; }
+.nand__credit a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* stats */
 .stats {
@@ -536,9 +531,9 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .footer__fine { max-width: var(--maxw); margin: 2rem auto 0; color: var(--muted); font-size: .76rem; }
 
 /* JS marks off-screen blocks idle so their looping animations stop costing frames */
-.is-idle .traces path, .is-idle .route path, .is-idle .strip__track { animation-play-state: paused; }
+.is-idle .traces path, .is-idle .strip__track { animation-play-state: paused; }
 /* the visitor pressed pause: stop every loop, and let the photo strip be scrolled by hand */
-.motion-paused .traces path, .motion-paused .route path, .motion-paused .strip__track { animation-play-state: paused; }
+.motion-paused .traces path, .motion-paused .strip__track { animation-play-state: paused; }
 .motion-paused .strip { overflow-x: auto; }
 
 /* ---------- reveal animations ---------- */
@@ -553,9 +548,12 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   .minis { grid-template-columns: repeat(2, 1fr); }
   .page-head { padding-top: 6.5rem; }
   .stats { grid-template-columns: repeat(2, 1fr); }
-  .hero::after { height: 60svh; }
-  .hero__pin { padding-top: 5rem; padding-bottom: 2rem; }
-  .hero__chip { max-width: 460px; margin: 0 auto; }
+  /* the stacked hero is taller than the screen, so pinning it would hide the
+     gate's lower half; it scrolls normally and the gate opens on the way up */
+  .hero::after { display: none; }
+  .hero__pin { position: static; min-height: 0; padding-top: 5rem; padding-bottom: 2rem; }
+  .nand { max-width: 460px; width: 100%; margin: 0 auto; }
+  .nand__view { aspect-ratio: 8 / 7; }
   .silicon, .award { grid-template-columns: 1fr; }
   .card--road { grid-column: auto; }
   .road { grid-template-columns: repeat(2, 1fr); }
@@ -596,8 +594,8 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   .hero::after { display: none; }
   .hero__pin { position: static; min-height: 0; padding-bottom: 3rem; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .traces path, .route path { animation: none; }
-  .chip__layer .chip__tag { opacity: 1; transition: none; }
+  .traces path { animation: none; }
+  .nand__tag { transition: none; }
   .btn, .card, .mini, .latest__item, .die { transition: none; }
   .nav__motion { display: none; }
   .strip { overflow-x: auto; }
