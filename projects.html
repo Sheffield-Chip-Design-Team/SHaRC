@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
-<link rel="stylesheet" href="assets/css/style.css?v=2026-12-24">
+<link rel="stylesheet" href="assets/css/style.css?v=2026-12-25">
 </head>
 <body>
 
@@ -57,7 +57,7 @@
     <p class="kicker mono">// projects</p>
     <h1>Eight project teams. One mission: <span class="grad">ship hardware.</span></h1>
     <p class="section__lede">Every team is student-run and aimed at real hardware, from first-year FPGA
-    projects to chips signed off for fabrication. All of the code is on our
+    projects to chips signed off for fabrication. Most of the code is open on our
     <a href="https://github.com/Sheffield-Chip-Design-Team" target="_blank" rel="noopener">GitHub</a>.</p>
   </div>
 </section>
@@ -81,8 +81,8 @@
     <article class="card card--project reveal" id="retrosoc" style="--pc:#FEA23A">
       <header><span class="mono card__id">RetroSoC</span><span class="card__count mono">7 members</span></header>
       <h3>Rebuilding the Apple IIe in silicon</h3>
-      <p>An SoC <a href="https://github.com/Sheffield-Chip-Design-Team/retro-soc" target="_blank" rel="noopener">recreation and
-      enhancement of the Apple IIe</a>: CPU, memory and video built from the ground up. The team learns
+      <p>An SoC recreation and
+      enhancement of the Apple IIe: CPU, memory and video built from the ground up. The team learns
       Verilog in a dedicated <a href="https://github.com/Sheffield-Chip-Design-Team/RetroSoC-Scratch" target="_blank" rel="noopener">RTL
       sandbox</a> while drafting the system specification, recreating the machine that defined home computing.</p>
       <footer class="mono">SoC · Verilog · computer architecture</footer>
@@ -110,8 +110,8 @@
     <h2 class="subhead" id="building">Now building · 2026–27</h2>
     <p class="library__sub">The newest work on our GitHub, from signed-off layouts to early ideas:</p>
   </div>
-  <div class="grid grid--2">
-    <article class="card card--project reveal" id="grouper" style="--pc:#FEA23A">
+  <article class="card card--project card--feature reveal" id="grouper" style="--pc:#FEA23A">
+    <div>
       <header><span class="mono card__id">Grouper + Trouper</span><span class="card__count mono">9 members · signed off</span></header>
       <h3>A LoRa chip for the SSCS Chipathon</h3>
       <p><a href="https://github.com/Sheffield-Chip-Design-Team/chipathon-2026-grouper" target="_blank" rel="noopener">Grouper</a>
@@ -120,11 +120,27 @@
       combines four LoRa receivers with maximal-ratio combining for a theoretical 6&nbsp;dB SNR gain,
       built with industry engineers. Both layouts are signed off for fabrication.</p>
       <footer class="mono">GF180MCU · RISC-V · DSP</footer>
-    </article>
+    </div>
+    <div class="renders">
+      <figure class="photo">
+        <a href="assets/img/projects/grouper-layout.webp" target="_blank" rel="noopener" aria-label="Open the Grouper layout render at full size">
+          <img src="assets/img/projects/grouper-layout-800.webp" width="800" height="800" loading="lazy" decoding="async"
+               alt="Layout render of the Grouper system-on-chip: eight memory blocks in two rows of four, surrounded by dense logic and crossed by a grid of power rails"></a>
+        <figcaption class="mono">Grouper SoC layout</figcaption>
+      </figure>
+      <figure class="photo">
+        <a href="assets/img/projects/trouper-layout.webp" target="_blank" rel="noopener" aria-label="Open the Trouper layout render at full size">
+          <img src="assets/img/projects/trouper-layout-800.webp" width="800" height="536" loading="lazy" decoding="async"
+               alt="Layout render of the Trouper signal-processing chip: an L-shaped block of dense logic crossed by power rails"></a>
+        <figcaption class="mono">Trouper DSP layout</figcaption>
+      </figure>
+    </div>
+  </article>
+  <div class="grid grid--3">
     <article class="card card--project reveal" id="kraken" style="--pc:#6CCCD8">
       <header><span class="mono card__id">Kraken</span><span class="card__count mono">8 members · in progress</span></header>
       <h3>Programmable IO for the Jane Street ASIC challenge</h3>
-      <p><a href="https://github.com/Sheffield-Chip-Design-Team/kraken-jane-street-asic" target="_blank" rel="noopener">Kraken</a>
+      <p>Kraken
       is a programmable IO engine headed for Tiny Tapeout on IHP's 130&nbsp;nm SG13CMOS5L process, our
       third open PDK. It's designed with
       <a href="https://github.com/Sheffield-Chip-Design-Team/piolab" target="_blank" rel="noopener">PIOScope</a>, our own
@@ -143,8 +159,8 @@
     <article class="card card--project reveal" id="doomsoc" style="--pc:#9ADBE8">
       <header><span class="mono card__id">DOOM SoC</span><span class="card__count mono">6 members · just started</span></header>
       <h3>Can it run DOOM? We're building the chip to find out</h3>
-      <p><a href="https://github.com/Sheffield-Chip-Design-Team/doomsoc" target="_blank" rel="noopener">DOOM SoC</a> pairs id
-      Software's open-source DOOM release with a RISC-V system-on-chip designed to run it. The game
+      <p>DOOM SoC pairs id Software's
+      <a href="https://github.com/Sheffield-Chip-Design-Team/DOOM" target="_blank" rel="noopener">open-source DOOM release</a> with a RISC-V system-on-chip designed to run it. The game
       software is in place; the hardware comes next.</p>
       <footer class="mono">RISC-V · SoC · C</footer>
     </article>
@@ -170,16 +186,21 @@
       <a class="btn btn--ghost" href="https://github.com/Sheffield-Chip-Design-Team" target="_blank" rel="noopener">All our silicon →</a>
     </div>
   </div>
-    <div class="silicon__row reveal">
+    <div class="silicon__row silicon__row--4 reveal">
+      <figure class="photo">
+        <img src="assets/img/projects/tinytapestation-gate-level-demo.webp" width="800" height="526" loading="lazy" decoding="async"
+             alt="The SHaRC fin logo drawn in the TinyTapeStation's gate-level view, picked out in teal among coloured logic cells and wiring">
+        <figcaption class="mono">Gate-level 3D demo</figcaption>
+      </figure>
       <figure class="photo">
         <img src="assets/img/photos/silicon/2026-09-21-tinytapestation-silicon-running-800.webp" width="800" height="651" loading="lazy" decoding="async"
              alt="A monitor showing the TinyTapeStation dragon game, driven by the taped-out chip on a Tiny Tapeout board with a SNES controller">
-        <figcaption class="mono">TinyTapeStation, running on silicon · Sep 2026</figcaption>
+        <figcaption class="mono">Running on silicon · Sep 2026</figcaption>
       </figure>
       <figure class="photo">
         <img src="assets/img/photos/silicon/2026-09-30-aeolus-die-microscope-800.webp" width="800" height="600" loading="lazy" decoding="async"
              alt="Magnified top-down view of SHaRC's Aeolus CPU die showing the bond pads around the silicon">
-        <figcaption class="mono">Aeolus CPU die, magnified · Sep 2026</figcaption>
+        <figcaption class="mono">Aeolus CPU die · Sep 2026</figcaption>
       </figure>
       <figure class="photo">
         <img src="assets/img/photos/silicon/2026-09-30-kla-profiler-tinytapeout-logo-800.webp" width="600" height="800" loading="lazy" decoding="async"
@@ -281,6 +302,6 @@
   <p class="footer__fine mono">© <span id="year"></span> SHaRC · built by students who'd rather be writing Verilog</p>
 </footer>
 
-<script src="assets/js/main.js?v=2026-12-24" defer></script>
+<script src="assets/js/main.js?v=2026-12-25" defer></script>
 </body>
 </html>

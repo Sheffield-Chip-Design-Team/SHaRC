@@ -16,6 +16,7 @@ assets/css/style.css    styles (palette + type defined in BRANDING.md)
 assets/js/main.js       nav, scroll reveals, counters, hero chip animation
 assets/brand/           SVG logo colourways (master uses currentColor)
 assets/img/logos/       original high-res PNG logos
+assets/img/projects/    chip layout renders, taken from the project repos
 BRANDING.md             brand guidelines
 ```
 
