@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
-<link rel="stylesheet" href="assets/css/style.css?v=2026-12-24">
+<link rel="stylesheet" href="assets/css/style.css?v=2026-12-25">
 </head>
 <body>
 
@@ -167,8 +167,11 @@
   </div>
 </section>
 
-<!-- ============ AWARD SPOTLIGHT ============ -->
-<section class="section section--award" id="award" aria-labelledby="award-title">
+<!-- ============ LATEST ============
+     The news slot. To change the lead story, swap the photo, kicker, heading,
+     text and button inside .award. The two smaller links under it are the
+     runners-up. Keep one lead story so the slot never looks stale. -->
+<section class="section section--award" id="latest" aria-labelledby="award-title">
   <div class="award reveal">
     <figure class="photo award__photo">
       <img src="assets/img/photos/community/2026-12-ukesf-scholar-of-the-year-800.webp"
@@ -178,7 +181,7 @@
       <figcaption class="mono">TechWorks Gala, London · Dec 2026</figcaption>
     </figure>
     <div class="award__copy">
-      <p class="kicker mono">// award · December 2026</p>
+      <p class="kicker mono">// latest · December 2026</p>
       <h2 id="award-title"><span class="award__name">James Ashie Kotey</span> is a UKESF Scholar of the Year</h2>
       <p>SHaRC's co-founder and lead has been named one of the UK Electronics Skills Foundation's
       Scholars of the Year, presented at the TechWorks UKSIA Gala Dinner &amp; Awards in London,
@@ -187,6 +190,18 @@
       initiative, support for others and drive to turn ideas into reality that helped build SHaRC.</p>
       <a class="btn btn--ghost" href="https://www.linkedin.com/company/sharc-sheffield" target="_blank" rel="noopener">Read the announcement on LinkedIn →</a>
     </div>
+  </div>
+  <div class="latest reveal">
+    <a class="latest__item" href="projects.html#grouper">
+      <span class="latest__when mono">Dec 2026</span>
+      <strong>Grouper and Trouper signed off for fabrication</strong>
+      <span>See the layouts of our SSCS Chipathon LoRa chip →</span>
+    </a>
+    <a class="latest__item" href="events.html">
+      <span class="latest__when mono">9 Dec 2026</span>
+      <strong>Chip Talk #2 with EnSilica and Arm</strong>
+      <span>Analogue and digital design, AI in engineering and careers →</span>
+    </a>
   </div>
 </section>
 
@@ -493,7 +508,7 @@
       <div><h3>UKESF Scholar of the Year, December 2026</h3>
       <p>SHaRC co-founder and lead James Ashie Kotey was named one of the UK Electronics Skills
       Foundation's Scholars of the Year at the TechWorks UKSIA Gala Dinner &amp; Awards in London.
-      <a href="#award">See the award ↑</a></p></div>
+      <a href="#latest">See the award ↑</a></p></div>
     </li>
     <li class="timeline__item reveal">
       <span class="timeline__badge mono">Si</span>
@@ -784,6 +799,6 @@
   <p class="footer__fine mono">© <span id="year"></span> SHaRC · built by students who'd rather be writing Verilog</p>
 </footer>
 
-<script src="assets/js/main.js?v=2026-12-24" defer></script>
+<script src="assets/js/main.js?v=2026-12-25" defer></script>
 </body>
 </html>
