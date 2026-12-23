@@ -1,5 +1,5 @@
 /* SHaRC site interactions: nav state, reveal-on-scroll, counters.
-   The 3D gate in the hero has its own file, nand3d.js. */
+   The 3D model in the hero has its own file, circuit3d.js. */
 (function () {
   "use strict";
 
