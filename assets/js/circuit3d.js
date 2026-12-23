@@ -388,9 +388,11 @@
       last = at;
     }
   });
-  // the body ends up see-through, so the die and wires stay in view
-  var mould = piece(0.92, 0.985, 0, { glass: 0.6 });
-  slab(mould, CX - 1450, CY - 800, CX + 1450, CY + 800, -830, 280, "#3b4459");
+  // The body closes over the die and wires as it sets, to a solid near-black
+  // plastic. "glass" is how solid it ends up; glass pieces are drawn last.
+  var BODY_TOP = 280;
+  var mould = piece(0.915, 0.97, 0, { glass: 1 });
+  slab(mould, CX - 1450, CY - 800, CX + 1450, CY + 800, -830, BODY_TOP, "#222733");
 
   pieces.forEach(function (m) { m.tri = new Float32Array(m.tri); m.line = new Float32Array(m.line); });
 
@@ -415,6 +417,12 @@
     "void main() { gl_FragColor = vec4(mix(col * shade, 0.5 + 0.5 * col, outline), 1.0) * alpha * mix(1.0, 0.45, outline); }";
 
   var gl, at;
+  function buffer(data) {
+    var b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    return { b: b, count: data.length / 9 };
+  }
   function setup() {
     gl = canvas.getContext("webgl", { antialias: true, alpha: true });
     if (!gl) return false;
@@ -440,12 +448,6 @@
     gl.depthFunc(gl.LEQUAL);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    function buffer(data) {
-      var b = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, b);
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-      return { b: b, count: data.length / 9 };
-    }
     pieces.forEach(function (m) { m.faces = buffer(m.tri); m.edges = buffer(m.line); });
     return true;
   }
@@ -549,14 +551,16 @@
       pass(m, m.faces, gl.TRIANGLES, 0, m.alpha);
     });
     pieces.forEach(function (m) { if (m.alpha > 0 && m.edged && !m.glass) pass(m, m.edges, gl.LINES, 1, m.alpha); });
-    // glass goes on last and leaves no depth behind, so what is inside shows through
-    gl.depthMask(false);
+    // Glass goes on last, over what is inside it. Its shape is laid down
+    // first, so only its near faces and edges are drawn.
     pieces.forEach(function (m) {
       if (!m.glass || m.alpha <= 0) return;
+      gl.colorMask(false, false, false, false);
+      pass(m, m.faces, gl.TRIANGLES, 0, 1);
+      gl.colorMask(true, true, true, true);
       pass(m, m.faces, gl.TRIANGLES, 0, m.alpha * m.glass);
       pass(m, m.edges, gl.LINES, 1, m.alpha);
     });
-    gl.depthMask(true);
 
     function place(el, at) { el.style.transform = "translate(" + at[0].toFixed(1) + "px," + at[1].toFixed(1) + "px)"; }
     // layer names line up just right of the gate's rightmost corner
@@ -594,6 +598,46 @@
   root.classList.add("is-live");
   canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); });
   canvas.addEventListener("webglcontextrestored", function () { if (setup()) draw(); });
+
+  /* ----- the SHaRC mark on top of the package -----
+     The mark's outline is read from its SVG file and filled on a small
+     hidden canvas; each row of that picture becomes a few flat strips lying
+     on the body. If the file can't be read the package is simply unmarked. */
+  if (window.fetch && window.Path2D) {
+    fetch("assets/brand/sharc-mark-lightblue.svg").then(function (r) { return r.ok ? r.text() : ""; }).then(function (svg) {
+      var paths = svg.match(/ d="[^"]+"/g);
+      if (!paths) return;
+      var W = 300, H = 316, c = document.createElement("canvas");
+      c.width = W;
+      c.height = H;
+      var ctx = c.getContext("2d");
+      ctx.setTransform(W / 16000, 0, 0, -H / 16820, 0, H);   // the file's own units, y up
+      paths.forEach(function (d) { ctx.fill(new Path2D(d.slice(4, -1))); });
+      var ink = ctx.getImageData(0, 0, W, H).data;
+      function cover(i, j) { return i < 0 || i >= W ? 0 : ink[(j * W + i) * 4 + 3] / 255; }
+      var tall = 1160, wide = tall * 1600 / 1682, z = BODY_TOP + 4, rgb = rgbOf("#6CCCD8");
+      var mark = piece(0.95, 0.99, 0, { glass: 1 });
+      for (var j = 0; j < H; j++) {
+        var y1 = CY + tall / 2 - j * tall / H, y0 = y1 - tall / H, start = -1;
+        for (var i = 0; i <= W; i++) {
+          var a = cover(i, j);
+          if (a > 0.06 && start < 0) start = i + 1 - a;          // a part-filled pixel moves the edge
+          if (a <= 0.06 && start >= 0) {
+            var end = i - 1 + cover(i - 1, j);
+            if (end - start > 0.05) {
+              var xa = CX - wide / 2 + start * wide / W, xb = CX - wide / 2 + end * wide / W;
+              quad(mark, rgb, [xa, y0, z], [xb, y0, z], [xb, y1, z], [xa, y1, z], [0, 0, 1]);
+            }
+            start = -1;
+          }
+        }
+      }
+      mark.tri = new Float32Array(mark.tri);
+      mark.line = new Float32Array(0);
+      if (!gl.isContextLost()) { mark.faces = buffer(mark.tri); mark.edges = buffer(mark.line); }
+      draw();
+    }).catch(function () {});
+  }
 
   /* ----- scroll tells the story ----- */
   function onScroll() {
