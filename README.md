@@ -22,6 +22,7 @@ assets/brand/           SVG logo colourways (master uses currentColor)
 assets/img/logos/       original high-res PNG logos
 assets/fonts/           Source Sans 3 and JetBrains Mono, hosted here (no Google Fonts)
 assets/img/projects/    chip layout renders, taken from the project repos
+assets/img/tapeouts/    layouts of the six tapeouts, from docs/layout/all_layers.png in each repo
 BRANDING.md             brand guidelines
 THIRD_PARTY.md          sources and licences of the cell layouts in the 3D model
 ```

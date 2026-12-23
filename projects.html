@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- "js" lets the styles hide sections until main.js fades them in; without scripts, or if
+     main.js fails to load, everything simply shows -->
+<script>document.documentElement.classList.add("js");</script>
 <title>Student Chip Design Projects | SHaRC, University of Sheffield</title>
 <meta name="description" content="Student chip design projects at the University of Sheffield: FPGA cryptography, RISC-V SoCs, a retro gaming ASIC, a LoRa chip and open-source silicon IP.">
 <link rel="canonical" href="https://sheffield-chip-design-team.github.io/SHaRC/projects.html">
@@ -23,7 +26,7 @@
 <!-- fonts are served from this site (assets/fonts), not from Google -->
 <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
-<link rel="stylesheet" href="assets/css/style.css?v=2027-01-01">
+<link rel="stylesheet" href="assets/css/style.css?v=2027-01-02">
 </head>
 <body>
 
@@ -171,13 +174,13 @@
       <h2>The TinyTapeStation</h2>
       <p>In summer 2024, five Sheffield electronics students set out to recreate a video game system
       from the gate level up. The result is SHaRC's premier ASIC: an RS-funded,
-      <strong>open-source retro gaming chip</strong> manufactured on Tiny Tapeout 10, with a cocotb
+      <strong>open-source retro gaming chip</strong> manufactured on Tiny Tapeout SKY 25b, with a cocotb
       verification flow, an interactive
       <a href="https://github.com/Sheffield-Chip-Design-Team/TTS-GLS-Demo" target="_blank" rel="noopener">gate-level 3D demo</a>,
       and a feature on
       <a href="https://www.rs-online.com/designspark/the-tiny-tapestation-sharcs-open-source-asic-for-retro-gaming" target="_blank" rel="noopener">RS DesignSpark</a>.</p>
       <div class="taglist mono">
-        <span>Tiny Tapeout 10</span><span>Verilog · cocotb</span><span>RS Components funded</span><span>16 members</span>
+        <span>Tiny Tapeout SKY 25b</span><span>Verilog · cocotb</span><span>RS Components funded</span><span>16 members</span>
       </div>
     </div>
     <div class="flagship__links">
@@ -298,9 +301,9 @@
       <a href="https://tinytapeout.com" target="_blank" rel="noopener">Tiny Tapeout</a>
     </nav>
   </div>
-  <p class="footer__fine mono">© <span id="year"></span> SHaRC · built by students who'd rather be writing Verilog</p>
+  <p class="footer__fine mono">© <span id="year">2026</span> SHaRC · built by students who'd rather be writing Verilog</p>
 </footer>
 
-<script src="assets/js/main.js?v=2027-01-01" defer></script>
+<script src="assets/js/main.js?v=2027-01-02" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

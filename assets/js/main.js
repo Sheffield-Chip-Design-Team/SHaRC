@@ -47,7 +47,6 @@
   var counters = document.querySelectorAll(".stat__n");
   function runCounter(el) {
     var target = parseInt(el.dataset.count, 10);
-    if (reduceMotion) { el.textContent = target; return; }
     var t0 = null;
     var dur = 1400;
     function step(t) {
@@ -59,7 +58,9 @@
     }
     requestAnimationFrame(step);
   }
-  if ("IntersectionObserver" in window) {
+  // the real numbers are in the HTML; start from 0 only when they will count up
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    counters.forEach(function (el) { el.textContent = "0"; });
     var cio = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -69,8 +70,6 @@
       });
     }, { threshold: 0.6 });
     counters.forEach(function (el) { cio.observe(el); });
-  } else {
-    counters.forEach(runCounter);
   }
 
   /* ----- pause looping animations in blocks that are off-screen ----- */

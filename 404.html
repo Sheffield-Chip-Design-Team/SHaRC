@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- "js" lets the styles hide sections until main.js fades them in; without scripts, or if
+     main.js fails to load, everything simply shows -->
+<script>document.documentElement.classList.add("js");</script>
 <title>Page not found | SHaRC</title>
 <meta name="robots" content="noindex">
 <!-- this page is served for any missing address, at any depth, so every link is resolved from the site root.
@@ -13,7 +16,7 @@
 <!-- fonts are served from this site (assets/fonts), not from Google -->
 <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
-<link rel="stylesheet" href="assets/css/style.css?v=2027-01-01">
+<link rel="stylesheet" href="assets/css/style.css?v=2027-01-02">
 </head>
 <body>
 
@@ -76,9 +79,9 @@
       <a href="https://tinytapeout.com" target="_blank" rel="noopener">Tiny Tapeout</a>
     </nav>
   </div>
-  <p class="footer__fine mono">© <span id="year"></span> SHaRC · built by students who'd rather be writing Verilog</p>
+  <p class="footer__fine mono">© <span id="year">2026</span> SHaRC · built by students who'd rather be writing Verilog</p>
 </footer>
 
-<script src="assets/js/main.js?v=2027-01-01" defer></script>
+<script src="assets/js/main.js?v=2027-01-02" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
