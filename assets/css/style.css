@@ -132,10 +132,10 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   padding-top: 5.5rem;
 }
 /* scroll runway: in-flow space (sticky can't travel into padding) that keeps
-   the pinned hero on screen while the NAND gate comes apart. Kept under one
-   screen so content starts soon after; nand3d.js reads this height, so the
+   the pinned hero on screen while the gate comes apart and the circuit is
+   built; circuit3d.js reads this height, so the
    animation always fits whatever is set here */
-.hero::after { content: ""; display: block; height: 80svh; }
+.hero::after { content: ""; display: block; height: 120svh; }
 .traces path {
   fill: none; stroke: var(--lblue); stroke-width: 2; opacity: .35;
   stroke-dasharray: 8 9; animation: traceflow 28s linear infinite;
@@ -153,36 +153,44 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.6rem; }
 .hero__scroll { margin-top: 3rem; color: var(--muted); font-size: .78rem; letter-spacing: .08em; }
 
-/* 3D NAND gate (nand3d.js) */
-.nand { margin: 0; min-width: 0; }
-.nand__view { position: relative; aspect-ratio: 1; max-height: 66svh; width: 100%; }
-.nand__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* 3D gate and circuit (circuit3d.js) */
+.circuit { margin: 0; min-width: 0; }
+.circuit__view { position: relative; aspect-ratio: 1; max-height: 66svh; width: 100%; }
+.circuit__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 /* pan-y: a finger moving up or down still scrolls the page */
-.nand canvas { display: none; position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
-.nand canvas:active { cursor: grabbing; }
-.nand__labels, .nand__drag { display: none; }
-.nand.is-live canvas, .nand.is-live .nand__labels { display: block; }
-.nand.is-live .nand__drag { display: inline; }
-.nand.is-live .nand__still { display: none; }
-.nand__labels { position: absolute; inset: 0; pointer-events: none; }
-.nand__tag, .nand__pin { position: absolute; left: 0; top: 0; line-height: 1; white-space: nowrap; }
-.nand__tag { margin-top: -.5em; font-size: .82rem; letter-spacing: .04em; opacity: 0; transition: opacity .3s ease; }
-.nand.is-open .nand__tag { opacity: 1; }
-/* names match the layer colours in nand3d.js, lightened where text needs it */
-.nand__tag:nth-child(1) { color: #98a6c0; }
-.nand__tag:nth-child(2) { color: #88abe8; }
-.nand__tag:nth-child(3) { color: #feb35e; }
-.nand__tag:nth-child(4) { color: #b39dfa; }
-.nand__tag:nth-child(5) { color: #c9d3e4; }
-.nand__tag:nth-child(6) { color: #6cccd8; }
-.nand__pin {
-  margin: -.8em 0 0 -.8em; width: 1.6em; line-height: 1.6; text-align: center;
+.circuit canvas { display: none; position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.circuit canvas:active { cursor: grabbing; }
+.circuit__labels, .circuit__drag { display: none; }
+.circuit.is-live canvas, .circuit.is-live .circuit__labels { display: block; }
+.circuit.is-live .circuit__drag { display: inline; }
+.circuit.is-live .circuit__still { display: none; }
+.circuit__labels { position: absolute; inset: 0; pointer-events: none; }
+.circuit__tag, .circuit__pin, .circuit__cell, .circuit__port {
+  position: absolute; left: 0; top: 0; line-height: 1; white-space: nowrap; transition: opacity .3s ease;
+}
+.circuit__tag { margin-top: -.5em; font-size: .82rem; letter-spacing: .04em; opacity: 0; }
+.circuit.is-open .circuit__tag { opacity: 1; }
+/* names match the layer colours in circuit3d.js, lightened where text needs it */
+.circuit__tag:nth-child(1) { color: #98a6c0; }
+.circuit__tag:nth-child(2) { color: #88abe8; }
+.circuit__tag:nth-child(3) { color: #feb35e; }
+.circuit__tag:nth-child(4) { color: #b39dfa; }
+.circuit__tag:nth-child(5) { color: #c9d3e4; }
+.circuit__tag:nth-child(6) { color: #6cccd8; }
+.circuit__pin, .circuit__cell, .circuit__port {
   font-size: .72rem; font-weight: 700; color: var(--white); background: rgba(11,15,26,.82); border-radius: 4px;
 }
-.nand figcaption { margin-top: .6rem; font-size: .92rem; line-height: 1.45; color: var(--muted); }
-.nand__name, .nand__credit { display: block; }
-.nand__credit { font-size: .8rem; }
-.nand__credit a { text-decoration: underline; text-underline-offset: 2px; }
+.circuit__pin { margin: -.8em 0 0 -.8em; width: 1.6em; line-height: 1.6; text-align: center; }
+/* names for the finished circuit: hidden until it is built */
+.circuit__cell, .circuit__port { padding: .28em .45em; letter-spacing: .04em; opacity: 0; }
+.circuit__cell { translate: -50% -50%; font-size: .64rem; }
+.circuit__port { translate: -100% -50%; color: var(--orange); }
+.circuit.is-wide .circuit__pin { opacity: 0; }
+.circuit.is-built .circuit__cell, .circuit.is-built .circuit__port { opacity: 1; }
+.circuit figcaption { margin-top: .6rem; font-size: .92rem; line-height: 1.45; color: var(--muted); }
+.circuit__name, .circuit__credit { display: block; }
+.circuit__credit { font-size: .8rem; }
+.circuit__credit a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* stats */
 .stats {
@@ -549,11 +557,11 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   .page-head { padding-top: 6.5rem; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   /* the stacked hero is taller than the screen, so pinning it would hide the
-     gate's lower half; it scrolls normally and the gate opens on the way up */
+     model's lower half; it scrolls normally and the story plays on the way up */
   .hero::after { display: none; }
   .hero__pin { position: static; min-height: 0; padding-top: 5rem; padding-bottom: 2rem; }
-  .nand { max-width: 460px; width: 100%; margin: 0 auto; }
-  .nand__view { aspect-ratio: 8 / 7; }
+  .circuit { max-width: 460px; width: 100%; margin: 0 auto; }
+  .circuit__view { aspect-ratio: 8 / 7; }
   .silicon, .award { grid-template-columns: 1fr; }
   .card--road { grid-column: auto; }
   .road { grid-template-columns: repeat(2, 1fr); }
@@ -595,7 +603,7 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   .hero__pin { position: static; min-height: 0; padding-bottom: 3rem; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .traces path { animation: none; }
-  .nand__tag { transition: none; }
+  .circuit__tag, .circuit__pin, .circuit__cell, .circuit__port { transition: none; }
   .btn, .card, .mini, .latest__item, .die { transition: none; }
   .nav__motion { display: none; }
   .strip { overflow-x: auto; }

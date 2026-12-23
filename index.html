@@ -45,7 +45,7 @@
 <!-- fonts are served from this site (assets/fonts), not from Google -->
 <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
-<link rel="stylesheet" href="assets/css/style.css?v=2026-12-28">
+<link rel="stylesheet" href="assets/css/style.css?v=2026-12-29">
 </head>
 <body>
 
@@ -106,34 +106,43 @@
         <a class="btn btn--accent" href="#join">Join SHaRC</a>
         <a class="btn btn--ghost" href="#partners">Partner with us</a>
       </div>
-      <p class="hero__scroll mono" aria-hidden="true">scroll · the gate comes apart ↓</p>
+      <p class="hero__scroll mono" aria-hidden="true">scroll · one gate becomes a circuit ↓</p>
     </div>
 
-    <!-- A real NAND gate in 3D: opens up on scroll, turns when dragged
-         (assets/js/nand3d.js). The picture shows until the script takes
+    <!-- One real NAND gate in 3D: it opens up on scroll, then five more
+         cells and their wiring arrive to make a small complete circuit
+         (assets/js/circuit3d.js). The picture shows until the script takes
          over, and stays if the browser has no WebGL. -->
-    <figure class="nand" id="nand">
-      <div class="nand__view">
-        <img class="nand__still" src="assets/img/nand-gate.webp" width="960" height="840"
-             alt="A 2-input NAND gate in 3D, pulled apart into six layers: substrate, n-well, diffusion, gates, contacts and metal 1">
-        <canvas tabindex="0" role="img" aria-label="3D model of a 2-input NAND gate. It separates into six layers as you scroll: substrate, n-well, diffusion, gates, contacts and metal 1. Use the left and right arrow keys to turn it."></canvas>
-        <div class="nand__labels mono" aria-hidden="true">
-          <span class="nand__tag">substrate</span>
-          <span class="nand__tag">n-well</span>
-          <span class="nand__tag">diffusion</span>
-          <span class="nand__tag">gates</span>
-          <span class="nand__tag">contacts</span>
-          <span class="nand__tag">metal 1</span>
-          <span class="nand__pin" data-x="1435" data-y="1685">A</span>
-          <span class="nand__pin" data-x="475" data-y="1685">B</span>
-          <span class="nand__pin" data-x="960" data-y="2210">Y</span>
+    <figure class="circuit" id="circuit">
+      <div class="circuit__view">
+        <img class="circuit__still" src="assets/img/ring-oscillator.webp" width="960" height="840"
+             alt="A small circuit in 3D: a NAND gate, four inverters and a buffer in two rows, joined by two layers of metal wiring to make a ring oscillator">
+        <canvas tabindex="0" role="img" aria-label="3D model of a 2-input NAND gate. As you scroll it separates into six layers, closes up again, and is joined by four inverters and a buffer, wired together as a ring oscillator. Use the left and right arrow keys to turn it."></canvas>
+        <div class="circuit__labels mono" aria-hidden="true">
+          <span class="circuit__tag">substrate</span>
+          <span class="circuit__tag">n-well</span>
+          <span class="circuit__tag">diffusion</span>
+          <span class="circuit__tag">gates</span>
+          <span class="circuit__tag">contacts</span>
+          <span class="circuit__tag">metal 1</span>
+          <span class="circuit__pin" data-x="1435" data-y="1685">A</span>
+          <span class="circuit__pin" data-x="475" data-y="1685">B</span>
+          <span class="circuit__pin" data-x="960" data-y="2210">Y</span>
+          <span class="circuit__cell" data-x="960" data-y="700" data-z="1.46">NAND</span>
+          <span class="circuit__cell" data-x="2640" data-y="700" data-z="1.46">INV</span>
+          <span class="circuit__cell" data-x="4080" data-y="700" data-z="1.46">INV</span>
+          <span class="circuit__cell" data-x="6000" data-y="6860" data-z="1.46">INV</span>
+          <span class="circuit__cell" data-x="4560" data-y="6860" data-z="1.46">INV</span>
+          <span class="circuit__cell" data-x="1920" data-y="6860" data-z="1.46">BUF</span>
+          <span class="circuit__port" data-x="-600" data-y="1685" data-z="3.3">enable</span>
+          <span class="circuit__port" data-x="-600" data-y="6600" data-z="3.3">out</span>
         </div>
       </div>
       <figcaption>
-        <span class="nand__name">A 2-input NAND gate, from a real 130&nbsp;nm layout. <span class="nand__drag">Drag to turn it.</span></span>
-        <span class="nand__credit">Layout: <a href="https://github.com/IHP-GmbH/IHP-Open-PDK" target="_blank" rel="noopener">IHP Open PDK</a>.
-        Adapted from <a href="https://www.skillsurf.org/physical-design/explore/cells-3d/" target="_blank" rel="noopener">SkillSurf</a>,
-        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</span>
+        <span class="circuit__name">One NAND gate, then a whole circuit: a ring oscillator built from real 130&nbsp;nm cells. <span class="circuit__drag">Drag to turn it.</span></span>
+        <span class="circuit__credit">Cells: <a href="https://github.com/IHP-GmbH/IHP-Open-PDK" target="_blank" rel="noopener">IHP Open PDK</a>,
+        adapted from <a href="https://www.skillsurf.org/physical-design/explore/cells-3d/" target="_blank" rel="noopener">SkillSurf</a>,
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Wiring drawn by hand.</span>
       </figcaption>
     </figure>
   </div>
@@ -724,7 +733,7 @@
   <p class="footer__fine mono">© <span id="year"></span> SHaRC · built by students who'd rather be writing Verilog</p>
 </footer>
 
-<script src="assets/js/nand3d.js?v=2026-12-28" defer></script>
-<script src="assets/js/main.js?v=2026-12-28" defer></script>
+<script src="assets/js/circuit3d.js?v=2026-12-29" defer></script>
+<script src="assets/js/main.js?v=2026-12-29" defer></script>
 </body>
 </html>
