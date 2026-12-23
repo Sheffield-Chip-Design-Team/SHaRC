@@ -132,10 +132,10 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   padding-top: 5.5rem;
 }
 /* scroll runway: in-flow space (sticky can't travel into padding) that keeps
-   the pinned hero on screen while the gate comes apart and the circuit is
-   built; circuit3d.js reads this height, so the
+   the pinned hero on screen while the gate comes apart and the camera pulls
+   back to the packaged chip; circuit3d.js reads this height, so the
    animation always fits whatever is set here */
-.hero::after { content: ""; display: block; height: 120svh; }
+.hero::after { content: ""; display: block; height: 170svh; }
 .traces path {
   fill: none; stroke: var(--lblue); stroke-width: 2; opacity: .35;
   stroke-dasharray: 8 9; animation: traceflow 28s linear infinite;
@@ -153,19 +153,28 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.6rem; }
 .hero__scroll { margin-top: 3rem; color: var(--muted); font-size: .78rem; letter-spacing: .08em; }
 
-/* 3D gate and circuit (circuit3d.js) */
-.circuit { margin: 0; min-width: 0; }
+/* 3D gate, circuit, die and package (circuit3d.js) */
+.circuit__track { min-width: 0; }
+.circuit { margin: 0; }
 .circuit__view { position: relative; aspect-ratio: 1; max-height: 66svh; width: 100%; }
 .circuit__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 /* pan-y: a finger moving up or down still scrolls the page */
-.circuit canvas { display: none; position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+/* The canvas fades out at its edges, so the die and the package, which
+   overflow it while the camera pulls back, never end in a hard line. */
+.circuit canvas {
+  display: none; position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
+}
 .circuit canvas:active { cursor: grabbing; }
 .circuit__labels, .circuit__drag { display: none; }
 .circuit.is-live canvas, .circuit.is-live .circuit__labels { display: block; }
 .circuit.is-live .circuit__drag { display: inline; }
 .circuit.is-live .circuit__still { display: none; }
 .circuit__labels { position: absolute; inset: 0; pointer-events: none; }
-.circuit__tag, .circuit__pin, .circuit__cell, .circuit__port {
+.circuit__tag, .circuit__pin, .circuit__cell, .circuit__port, .circuit__pad {
   position: absolute; left: 0; top: 0; line-height: 1; white-space: nowrap; transition: opacity .3s ease;
 }
 .circuit__tag { margin-top: -.5em; font-size: .82rem; letter-spacing: .04em; opacity: 0; }
@@ -177,16 +186,18 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .circuit__tag:nth-child(4) { color: #b39dfa; }
 .circuit__tag:nth-child(5) { color: #c9d3e4; }
 .circuit__tag:nth-child(6) { color: #6cccd8; }
-.circuit__pin, .circuit__cell, .circuit__port {
+.circuit__pin, .circuit__cell, .circuit__port, .circuit__pad {
   font-size: .72rem; font-weight: 700; color: var(--white); background: rgba(11,15,26,.82); border-radius: 4px;
 }
 .circuit__pin { margin: -.8em 0 0 -.8em; width: 1.6em; line-height: 1.6; text-align: center; }
-/* names for the finished circuit: hidden until it is built */
-.circuit__cell, .circuit__port { padding: .28em .45em; letter-spacing: .04em; opacity: 0; }
+/* names for the circuit and for the die: each shown only at its own stage */
+.circuit__cell, .circuit__port, .circuit__pad { padding: .28em .45em; letter-spacing: .04em; opacity: 0; }
+.circuit__pad { translate: -50% -50%; font-size: .64rem; }
+.circuit__pad--core { translate: -50% -130%; color: var(--orange); }
 .circuit__cell { translate: -50% -50%; font-size: .64rem; }
 .circuit__port { translate: -100% -50%; color: var(--orange); }
 .circuit.is-wide .circuit__pin { opacity: 0; }
-.circuit.is-built .circuit__cell, .circuit.is-built .circuit__port { opacity: 1; }
+.circuit.is-built .circuit__cell, .circuit.is-built .circuit__port, .circuit.is-die .circuit__pad { opacity: 1; }
 /* The caption sits on a soft-edged patch of the page colour, so the dashed
    background lines fade out before they reach the words instead of running
    through them. */
@@ -563,9 +574,12 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   .minis { grid-template-columns: repeat(2, 1fr); }
   .page-head { padding-top: 6.5rem; }
   .stats { grid-template-columns: repeat(2, 1fr); }
-  /* the stacked hero is taller than the screen, so pinning it would hide the
-     model's lower half; it scrolls normally and the story plays on the way up */
+  /* The stacked hero is taller than the screen, so pinning it would hide the
+     model's lower half. It scrolls normally, and the model alone is pinned
+     near the middle of the screen while its own runway scrolls past. */
   .hero::after { display: none; }
+  .circuit__track::after { content: ""; display: block; height: 130svh; }
+  .circuit { position: sticky; top: max(4.6rem, calc(50svh - 200px)); }
   .hero__pin { position: static; min-height: 0; padding-top: 5rem; padding-bottom: 2rem; }
   .circuit { max-width: 460px; width: 100%; margin: 0 auto; }
   .circuit__view { aspect-ratio: 8 / 7; }
@@ -574,6 +588,11 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   .road { grid-template-columns: repeat(2, 1fr); }
   .road .photo img { aspect-ratio: 4 / 3; }
   .strip__item { height: 170px; }
+}
+/* too short to pin the model (a phone on its side): let it scroll past */
+@media (max-width: 980px) and (max-height: 560px) {
+  .circuit__track::after { display: none; }
+  .circuit { position: static; }
 }
 /* nine nav items need about 1,000px; below that, use the menu button */
 @media (max-width: 1040px) {
@@ -610,7 +629,9 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   .hero__pin { position: static; min-height: 0; padding-bottom: 3rem; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .traces path { animation: none; }
-  .circuit__tag, .circuit__pin, .circuit__cell, .circuit__port { transition: none; }
+  .circuit__tag, .circuit__pin, .circuit__cell, .circuit__port, .circuit__pad { transition: none; }
+  .circuit__track::after { display: none; }
+  .circuit { position: static; }
   .btn, .card, .mini, .latest__item, .die { transition: none; }
   .nav__motion { display: none; }
   .strip { overflow-x: auto; }

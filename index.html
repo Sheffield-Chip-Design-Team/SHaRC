@@ -45,7 +45,7 @@
 <!-- fonts are served from this site (assets/fonts), not from Google -->
 <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
-<link rel="stylesheet" href="assets/css/style.css?v=2026-12-30">
+<link rel="stylesheet" href="assets/css/style.css?v=2026-12-31">
 </head>
 <body>
 
@@ -106,18 +106,20 @@
         <a class="btn btn--accent" href="#join">Join SHaRC</a>
         <a class="btn btn--ghost" href="#partners">Partner with us</a>
       </div>
-      <p class="hero__scroll mono" aria-hidden="true">scroll · one gate becomes a circuit ↓</p>
+      <p class="hero__scroll mono" aria-hidden="true">scroll · from one gate to a packaged chip ↓</p>
     </div>
 
-    <!-- One real NAND gate in 3D: it opens up on scroll, then five more
-         cells and their wiring arrive to make a small complete circuit
-         (assets/js/circuit3d.js). The picture shows until the script takes
-         over, and stays if the browser has no WebGL. -->
+    <!-- One real NAND gate in 3D. On scroll it opens up, then the camera
+         pulls back through a small circuit, its die and pads, and the
+         package (assets/js/circuit3d.js). The picture shows until the
+         script takes over, and stays if the browser has no WebGL. On small
+         screens the track gives the model its own scroll runway. -->
+    <div class="circuit__track">
     <figure class="circuit" id="circuit">
       <div class="circuit__view">
-        <img class="circuit__still" src="assets/img/ring-oscillator.webp" width="960" height="840"
-             alt="A small circuit in 3D: a NAND gate, four inverters and a buffer in two rows, joined by two layers of metal wiring to make a ring oscillator">
-        <canvas tabindex="0" role="img" aria-label="3D model of a 2-input NAND gate. As you scroll it separates into six layers, closes up again, and is joined by four inverters and a buffer, wired together as a ring oscillator. Use the left and right arrow keys to turn it."></canvas>
+        <img class="circuit__still" src="assets/img/packaged-chip.webp" width="960" height="840"
+             alt="A small six-pin chip package drawn in 3D and see-through, showing a tiny silicon die in the middle joined to four of the legs by gold bond wires">
+        <canvas tabindex="0" role="img" aria-label="3D model that starts as a 2-input NAND gate. As you scroll it separates into six layers and closes up, then the view pulls back: the gate becomes part of a ring oscillator, the oscillator a speck on a die with four bond pads, and the die sits in a six-pin package. Use the left and right arrow keys to turn it."></canvas>
         <div class="circuit__labels mono" aria-hidden="true">
           <span class="circuit__tag">substrate</span>
           <span class="circuit__tag">n-well</span>
@@ -136,15 +138,21 @@
           <span class="circuit__cell" data-x="1920" data-y="6860" data-z="1.46">BUF</span>
           <span class="circuit__port" data-x="-600" data-y="1685" data-z="3.3">enable</span>
           <span class="circuit__port" data-x="-600" data-y="6600" data-z="3.3">out</span>
+          <span class="circuit__pad" data-x="-96640" data-y="-56220" data-z="14.23">enable</span>
+          <span class="circuit__pad" data-x="-96640" data-y="63780" data-z="14.23">out</span>
+          <span class="circuit__pad" data-x="103360" data-y="-56220" data-z="14.23">VSS</span>
+          <span class="circuit__pad" data-x="103360" data-y="63780" data-z="14.23">VDD</span>
+          <span class="circuit__pad circuit__pad--core" data-x="3360" data-y="3780" data-z="30">the circuit</span>
         </div>
       </div>
       <figcaption>
-        <span class="circuit__name">One NAND gate, then a whole circuit: a ring oscillator built from real 130&nbsp;nm cells. <span class="circuit__drag">Drag to turn it.</span></span>
+        <span class="circuit__name">From one NAND gate to a packaged chip, all to scale, built from real 130&nbsp;nm cells. <span class="circuit__drag">Drag to turn it.</span></span>
         <span class="circuit__credit">Cells: <a href="https://github.com/IHP-GmbH/IHP-Open-PDK" target="_blank" rel="noopener">IHP Open PDK</a>,
         adapted from <a href="https://www.skillsurf.org/physical-design/explore/cells-3d/" target="_blank" rel="noopener">SkillSurf</a>,
-        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Wiring drawn by hand.</span>
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Wiring, pads and package drawn by hand.</span>
       </figcaption>
     </figure>
+    </div>
   </div>
 
   <div class="stats reveal" id="stats">
@@ -733,7 +741,7 @@
   <p class="footer__fine mono">© <span id="year"></span> SHaRC · built by students who'd rather be writing Verilog</p>
 </footer>
 
-<script src="assets/js/circuit3d.js?v=2026-12-30" defer></script>
-<script src="assets/js/main.js?v=2026-12-30" defer></script>
+<script src="assets/js/circuit3d.js?v=2026-12-31" defer></script>
+<script src="assets/js/main.js?v=2026-12-31" defer></script>
 </body>
 </html>
