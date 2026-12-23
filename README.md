@@ -14,6 +14,7 @@ projects.html           every project team in detail, the silicon library, compe
 events.html             every event, with photos
 404.html                shown for any address that doesn't exist
 sitemap.xml             the three pages, for search engines
+google08ed…html         proves ownership to Google Search Console; do not delete or edit
 assets/css/style.css    styles (palette + type defined in BRANDING.md)
 assets/js/main.js       nav, scroll reveals, counters, hero chip animation
 assets/brand/           SVG logo colourways (master uses currentColor)
