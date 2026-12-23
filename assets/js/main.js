@@ -78,14 +78,38 @@
   var stack = document.getElementById("chipStack");
   if (stack && !reduceMotion) {
     var layers = stack.querySelectorAll(".chip__layer");
+    var hero = document.getElementById("top");
+    var pin = hero.querySelector(".hero__pin");
+    var svg = stack.querySelector("svg");
+    var copy = hero.querySelector(".hero__copy");
+    var cta = hero.querySelector(".hero__cta");
+    var hint = hero.querySelector(".hero__scroll");
+    var lift = 78; // extra SVG units each layer rises per depth when fully open
+
+    // Cap the lift to the room there actually is, so the top (transistor)
+    // layer never rises behind the fixed nav on a short screen, or over the
+    // buttons when the chip is stacked under the copy on a phone. The
+    // layer's top edge sits at y=210 in the 640-unit-wide viewBox.
+    function fit() {
+      var box = svg.getBoundingClientRect();
+      var scale = box.width / 640;
+      if (!scale) return;
+      var stacked = box.top >= copy.getBoundingClientRect().bottom - 1;
+      var limit = stacked
+        ? cta.getBoundingClientRect().bottom + 10
+        : pin.getBoundingClientRect().top + nav.offsetHeight + 12;
+      lift = Math.max(0, Math.min(78, ((box.top - limit) / scale + 210) / 4 - 44));
+    }
 
     function explode() {
-      var vh = window.innerHeight;
       var rect = stack.getBoundingClientRect();
-      // The hero is pinned (position: sticky) for ~170svh of scroll runway;
-      // finish the explosion around 75% of it so the fully-open stack is
-      // held on screen for a beat before the page releases
-      var progress = Math.min(Math.max(window.scrollY / (vh * 1.25), 0), 1);
+      // The hero is pinned (position: sticky) for a scroll runway whose
+      // length is set in CSS (.hero::after). Measure it, and finish the
+      // explosion at 75% of it so the fully-open stack is held on screen
+      // for a beat before the page releases
+      var runway = hero.offsetHeight - pin.offsetHeight;
+      if (runway < 120) runway = window.innerHeight * 0.6;
+      var progress = Math.min(Math.max(window.scrollY / (runway * 0.75), 0), 1);
       if (rect.bottom < -200) return;
       var eased = 1 - Math.pow(1 - progress, 2);
       layers.forEach(function (layer) {
@@ -93,14 +117,25 @@
         // package (0) sinks slightly; deeper layers lift further from the
         // static 44px-per-depth fan set in CSS
         // package sinks 44px so the die's bottom blocks (TPU row) clear it
-        var dy = depth === 0 ? 44 * eased : -depth * (44 + 78 * eased);
+        var dy = depth === 0 ? 44 * eased : -depth * (44 + lift * eased);
         layer.style.transform = "translateY(" + dy + "px)";
         layer.classList.toggle("is-tagged", progress > 0.08);
       });
+      // the "scroll" hint has done its job once the layers start moving
+      hint.style.opacity = String(1 - Math.min(progress * 3, 1));
     }
     // called directly: five style writes per event is cheap, and avoids a
     // queued-rAF flag that could wedge if a frame never fires
     window.addEventListener("scroll", explode, { passive: true });
+    // re-measure once fonts and images have settled the layout, and on resize
+    ["load", "resize"].forEach(function (ev) {
+      window.addEventListener(ev, function () { fit(); explode(); });
+    });
+    // the copy slides up 26px as it is revealed; measure again once it lands
+    copy.addEventListener("transitionend", function (e) {
+      if (e.target === copy) { fit(); explode(); }
+    });
+    fit();
     explode();
   }
 

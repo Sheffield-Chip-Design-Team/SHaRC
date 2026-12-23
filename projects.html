@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | SHaRC</title>
+<meta name="description" content="SHaRC's student chip design projects at the University of Sheffield: FPGA cryptography, RISC-V SoCs, a retro gaming ASIC, a LoRa chip signed off for fabrication, and an open-source silicon library.">
+<link rel="canonical" href="https://sheffield-chip-design-team.github.io/SHaRC/projects.html">
+<meta property="og:title" content="Projects | SHaRC">
+<meta property="og:description" content="Eight student project teams, from first-year FPGA work to chips signed off for fabrication, plus our open-source silicon library.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sheffield-chip-design-team.github.io/SHaRC/projects.html">
+<meta property="og:site_name" content="SHaRC">
+<meta property="og:locale" content="en_GB">
+<!-- social previews need an absolute URL and a 1200x630 image -->
+<meta property="og:image" content="https://sheffield-chip-design-team.github.io/SHaRC/assets/img/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SHaRC: students who tape out real silicon. Sheffield Hardware and Reconfigurable Computing, University of Sheffield.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0F1A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
+<link rel="stylesheet" href="assets/css/style.css?v=2026-12-24">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="./" aria-label="SHaRC home">
+    <img src="assets/brand/sharc-mark-lightblue.svg" alt="" width="40" height="42">
+    <span>SHaRC</span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="./#about">About</a>
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="./#tapeouts">Tapeouts</a>
+    <a href="./#achievements">Achievements</a>
+    <a href="events.html">Events</a>
+    <a href="./#partners">Partners</a>
+    <a href="./#contact">Contact</a>
+    <a class="btn btn--small btn--accent" href="./#join">Join us</a>
+  </nav>
+  <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="main">
+
+<section class="section page-head">
+  <div class="section__head reveal">
+    <p class="kicker mono">// projects</p>
+    <h1>Eight project teams. One mission: <span class="grad">ship hardware.</span></h1>
+    <p class="section__lede">Every team is student-run and aimed at real hardware, from first-year FPGA
+    projects to chips signed off for fabrication. All of the code is on our
+    <a href="https://github.com/Sheffield-Chip-Design-Team" target="_blank" rel="noopener">GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="section section--flush" id="teams">
+  <h2 class="subhead reveal">Project teams</h2>
+  <div class="grid grid--2">
+    <article class="card card--project reveal" id="anchor" style="--pc:#6CCCD8">
+      <header><span class="mono card__id">ANCHOR</span><span class="card__count mono">16 members</span></header>
+      <h3>FPGA Cryptography</h3>
+      <p>Our first-year runway: hardware implementations of cryptographic algorithms on FPGA, including
+      <a href="https://github.com/Sheffield-Chip-Design-Team/cipher-core-lite" target="_blank" rel="noopener">cipher-core-lite</a>,
+      an encryption/decryption core with a UART interface, an
+      <a href="https://github.com/Sheffield-Chip-Design-Team/s-aes-core" target="_blank" rel="noopener">S-AES peripheral</a>
+      and a silicon-bound
+      <a href="https://github.com/Sheffield-Chip-Design-Team/tiny-ascon" target="_blank" rel="noopener">ASCON lightweight-crypto
+      accelerator</a>. No prerequisites: members learn digital design, embedded programming and the
+      route to Tiny Tapeout from zero.</p>
+      <footer class="mono">FPGA · security · beginner-friendly</footer>
+    </article>
+    <article class="card card--project reveal" id="retrosoc" style="--pc:#FEA23A">
+      <header><span class="mono card__id">RetroSoC</span><span class="card__count mono">7 members</span></header>
+      <h3>Rebuilding the Apple IIe in silicon</h3>
+      <p>An SoC <a href="https://github.com/Sheffield-Chip-Design-Team/retro-soc" target="_blank" rel="noopener">recreation and
+      enhancement of the Apple IIe</a>: CPU, memory and video built from the ground up. The team learns
+      Verilog in a dedicated <a href="https://github.com/Sheffield-Chip-Design-Team/RetroSoC-Scratch" target="_blank" rel="noopener">RTL
+      sandbox</a> while drafting the system specification, recreating the machine that defined home computing.</p>
+      <footer class="mono">SoC · Verilog · computer architecture</footer>
+    </article>
+    <article class="card card--project reveal" id="ripple" style="--pc:#7DA3E8">
+      <header><span class="mono card__id">Ripple</span><span class="card__count mono">9 members</span></header>
+      <h3>RISC-V SoC design</h3>
+      <p>The Ripple-32 microcontroller SoC, built entirely with open-source EDA tools. Its
+      <a href="https://github.com/Sheffield-Chip-Design-Team/ripple-32i-core" target="_blank" rel="noopener"><code>rp_rv32i_sc_wb</code>
+      core</a> implements the full RV32I instruction set in a single-cycle microarchitecture with a
+      Wishbone B4 master interface, packaged with FuseSoC and verified with cocotb unit testbenches.</p>
+      <footer class="mono">RISC-V · Wishbone · FuseSoC · cocotb</footer>
+    </article>
+    <article class="card card--project reveal" id="logisynth" style="--pc:#9ADBE8">
+      <header><span class="mono card__id">LogiSynth</span><span class="card__count mono">6 members</span></header>
+      <h3>FPGA audio synthesizer</h3>
+      <p>A <a href="https://github.com/Sheffield-Chip-Design-Team/logisynth" target="_blank" rel="noopener">polyphonic,
+      wavetable-based synthesiser peripheral</a> in pure digital logic: oscillators, envelopes and
+      filters on FPGA. Functional specification complete; RTL in development.</p>
+      <footer class="mono">FPGA · DSP · wavetable synthesis</footer>
+    </article>
+  </div>
+
+  <div class="building reveal">
+    <h2 class="subhead" id="building">Now building · 2026–27</h2>
+    <p class="library__sub">The newest work on our GitHub, from signed-off layouts to early ideas:</p>
+  </div>
+  <div class="grid grid--2">
+    <article class="card card--project reveal" id="grouper" style="--pc:#FEA23A">
+      <header><span class="mono card__id">Grouper + Trouper</span><span class="card__count mono">9 members · signed off</span></header>
+      <h3>A LoRa chip for the SSCS Chipathon</h3>
+      <p><a href="https://github.com/Sheffield-Chip-Design-Team/chipathon-2026-grouper" target="_blank" rel="noopener">Grouper</a>
+      is a Hazard3 RV32EMC SoC with JTAG debug, 8&nbsp;KiB SRAM, UART, SPI, QSPI and 20 GPIO.
+      <a href="https://github.com/Sheffield-Chip-Design-Team/chipathon-2026-trouper" target="_blank" rel="noopener">Trouper</a>
+      combines four LoRa receivers with maximal-ratio combining for a theoretical 6&nbsp;dB SNR gain,
+      built with industry engineers. Both layouts are signed off for fabrication.</p>
+      <footer class="mono">GF180MCU · RISC-V · DSP</footer>
+    </article>
+    <article class="card card--project reveal" id="kraken" style="--pc:#6CCCD8">
+      <header><span class="mono card__id">Kraken</span><span class="card__count mono">8 members · in progress</span></header>
+      <h3>Programmable IO for the Jane Street ASIC challenge</h3>
+      <p><a href="https://github.com/Sheffield-Chip-Design-Team/kraken-jane-street-asic" target="_blank" rel="noopener">Kraken</a>
+      is a programmable IO engine headed for Tiny Tapeout on IHP's 130&nbsp;nm SG13CMOS5L process, our
+      third open PDK. It's designed with
+      <a href="https://github.com/Sheffield-Chip-Design-Team/piolab" target="_blank" rel="noopener">PIOScope</a>, our own
+      framework for testing an IO instruction set against real serial protocols before any RTL is written.</p>
+      <footer class="mono">IHP SG13CMOS5L · PIO · architecture</footer>
+    </article>
+    <article class="card card--project reveal" id="rv32u" style="--pc:#7DA3E8">
+      <header><span class="mono card__id">RV32u</span><span class="card__count mono">mini-project</span></header>
+      <h3>Design and tape out your own CPU</h3>
+      <p>A guided <a href="https://github.com/Sheffield-Chip-Design-Team/cpu-design-rv32u" target="_blank" rel="noopener">mini-project</a>:
+      members build a multi-cycle RISC-V core for a 14-instruction subset of RV32I, enough to run C
+      compiled with GCC, verify it in lockstep against a Python model, and harden it for a Tiny Tapeout
+      IHP shuttle.</p>
+      <footer class="mono">SystemVerilog · RISC-V · IHP</footer>
+    </article>
+    <article class="card card--project reveal" id="doomsoc" style="--pc:#9ADBE8">
+      <header><span class="mono card__id">DOOM SoC</span><span class="card__count mono">6 members · just started</span></header>
+      <h3>Can it run DOOM? We're building the chip to find out</h3>
+      <p><a href="https://github.com/Sheffield-Chip-Design-Team/doomsoc" target="_blank" rel="noopener">DOOM SoC</a> pairs id
+      Software's open-source DOOM release with a RISC-V system-on-chip designed to run it. The game
+      software is in place; the hardware comes next.</p>
+      <footer class="mono">RISC-V · SoC · C</footer>
+    </article>
+  </div>
+
+  <div class="flagship reveal" id="tinytapestation">
+    <div class="flagship__copy">
+      <p class="kicker mono">// flagship</p>
+      <h2>The TinyTapeStation</h2>
+      <p>In summer 2024, five Sheffield electronics students set out to recreate a video game system
+      from the gate level up. The result is SHaRC's premier ASIC: an RS-funded,
+      <strong>open-source retro gaming chip</strong> manufactured on Tiny Tapeout 10, with a cocotb
+      verification flow, an interactive
+      <a href="https://github.com/Sheffield-Chip-Design-Team/TTS-GLS-Demo" target="_blank" rel="noopener">gate-level 3D demo</a>,
+      and a feature on
+      <a href="https://www.rs-online.com/designspark/the-tiny-tapestation-sharcs-open-source-asic-for-retro-gaming" target="_blank" rel="noopener">RS DesignSpark</a>.</p>
+      <div class="taglist mono">
+        <span>Tiny Tapeout 10</span><span>Verilog · cocotb</span><span>RS Components funded</span><span>16 members</span>
+      </div>
+    </div>
+    <div class="flagship__links">
+      <a class="btn btn--ghost" href="https://github.com/Sheffield-Chip-Design-Team/Sheffield-TTX" target="_blank" rel="noopener">Source on GitHub →</a>
+      <a class="btn btn--ghost" href="https://github.com/Sheffield-Chip-Design-Team" target="_blank" rel="noopener">All our silicon →</a>
+    </div>
+  </div>
+    <div class="silicon__row reveal">
+      <figure class="photo">
+        <img src="assets/img/photos/silicon/2026-09-21-tinytapestation-silicon-running-800.webp" width="800" height="651" loading="lazy" decoding="async"
+             alt="A monitor showing the TinyTapeStation dragon game, driven by the taped-out chip on a Tiny Tapeout board with a SNES controller">
+        <figcaption class="mono">TinyTapeStation, running on silicon · Sep 2026</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="assets/img/photos/silicon/2026-09-30-aeolus-die-microscope-800.webp" width="800" height="600" loading="lazy" decoding="async"
+             alt="Magnified top-down view of SHaRC's Aeolus CPU die showing the bond pads around the silicon">
+        <figcaption class="mono">Aeolus CPU die, magnified · Sep 2026</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="assets/img/photos/silicon/2026-09-30-kla-profiler-tinytapeout-logo-800.webp" width="600" height="800" loading="lazy" decoding="async"
+             alt="A SHaRC member grinning beside a KLA Zeta-20 optical profiler screen showing a close-up of the chip surface">
+        <figcaption class="mono">KLA Zeta-20 profiler · Sep 2026</figcaption>
+      </figure>
+    </div>
+
+  <div class="reveal">
+    <h2 class="subhead" id="library">The SHaRC silicon library</h2>
+    <p class="library__sub">Open-source IP and tooling we build and maintain, free for anyone to use:</p>
+    <div class="partners library" aria-label="Open-source SHaRC repositories">
+      <a class="chipname" href="https://github.com/Sheffield-Chip-Design-Team/Coraltb" target="_blank" rel="noopener">CoralTB · EDA utilities</a>
+      <a class="chipname" href="https://github.com/Sheffield-Chip-Design-Team/piolab" target="_blank" rel="noopener">PIOScope · IO engine framework</a>
+      <a class="chipname" href="https://github.com/Sheffield-Chip-Design-Team/sharc-memory-lib" target="_blank" rel="noopener">memory IP library</a>
+      <a class="chipname" href="https://github.com/Sheffield-Chip-Design-Team/bsc-uart" target="_blank" rel="noopener">UART IP + C headers</a>
+      <a class="chipname" href="https://github.com/Sheffield-Chip-Design-Team/tiny-ascon" target="_blank" rel="noopener">ASCON accelerator</a>
+      <a class="chipname" href="https://github.com/Sheffield-Chip-Design-Team/tetra-soc" target="_blank" rel="noopener">tetra-soc · 4-bit SoC</a>
+      <a class="chipname" href="https://github.com/Sheffield-Chip-Design-Team/tetra-sim" target="_blank" rel="noopener">tetra-sim · IDE + simulator</a>
+      <a class="chipname" href="https://github.com/Sheffield-Chip-Design-Team/Getting-Started-Frontend-Hardware" target="_blank" rel="noopener">Verilog starter guide</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="competitions">
+  <div class="section__head reveal">
+    <p class="kicker mono">// receipts</p>
+    <h2>Competitions and challenges</h2>
+  </div>
+  <ol class="timeline">
+    <li class="timeline__item reveal">
+      <span class="timeline__badge mono">⌬</span>
+      <div><h3>SSCS Chipathon 2026</h3>
+      <p>Entered the IEEE Solid-State Circuits Society Chipathon with
+      <a href="https://github.com/Sheffield-Chip-Design-Team/chipathon-2026-grouper" target="_blank" rel="noopener">"Grouper"</a> and
+      <a href="https://github.com/Sheffield-Chip-Design-Team/chipathon-2026-trouper" target="_blank" rel="noopener">"Trouper"</a>:
+      a LoRa SoC and MIMO DSP engine designed with open-source tools on GF180MCU. Both layouts were
+      signed off for fabrication in December 2026, building on two SHaRC team entries in the 2025
+      Chipathon. <a href="#grouper">See the project ↑</a></p></div>
+    </li>
+    <li class="timeline__item reveal">
+      <span class="timeline__badge mono">10</span>
+      <div><h3>EPC Hammermen Prize: final 10</h3>
+      <p>Our entry reached the finals of the
+      <a href="https://epc.ac.uk/article/finalists-for-the-hammermen-david-k-harrison-student-prize-2025/" target="_blank" rel="noopener">EPC Hammermen David K Harrison Student Prize 2025</a>.</p></div>
+    </li>
+    <li class="timeline__item reveal">
+      <span class="timeline__badge mono">RV</span>
+      <div><h3>Tiny Tapeout RISC-V peripheral competition</h3>
+      <p>Competed in the <a href="https://tinytapeout.com/competitions/risc-v-peripheral/" target="_blank" rel="noopener">RISC-V
+      peripheral design competition</a> with a
+      <a href="https://github.com/Sheffield-Chip-Design-Team/retro-pad-rv-peripheral" target="_blank" rel="noopener">Retro-Pad game
+      controller peripheral</a> for the TinyQV RISC-V CPU.</p></div>
+    </li>
+    <li class="timeline__item reveal">
+      <span class="timeline__badge mono">→</span>
+      <div><h3>Macro placement algorithms, 2026</h3>
+      <p>Competing in the <a href="https://github.com/partcleda/macro-place-challenge-2026" target="_blank" rel="noopener">Partcl
+      &amp; Hudson River Trading macro placement challenge</a>, where chip design meets algorithms
+      and optimisation.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="section section--cta">
+  <div class="cta reveal">
+    <h2>Want to build one of these?</h2>
+    <p>There are no prerequisites. Message us and come along to a session, or talk to us about
+    supporting a team.</p>
+    <div class="hero__cta">
+      <a class="btn btn--accent" href="./#join">Join SHaRC</a>
+      <a class="btn btn--ghost" href="./#partners">Partner with us</a>
+      <a class="btn btn--ghost" href="./#tapeouts">See our six chips</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img src="assets/brand/sharc-mark-white.svg" alt="" width="34" height="36">
+      <div>
+        <strong>SHaRC</strong><br>
+        <span>Sheffield Hardware and Reconfigurable Computing</span><br>
+        <span>School of Electrical and Electronic Engineering</span><br>
+        <span>University of Sheffield</span>
+      </div>
+    </div>
+    <nav class="footer__links" aria-label="Contact and social">
+      <span>Contact us on</span>
+      <a href="https://www.linkedin.com/company/sharc-sheffield" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/sharc_sheffield/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://github.com/Sheffield-Chip-Design-Team" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://tinytapeout.com" target="_blank" rel="noopener">Tiny Tapeout</a>
+    </nav>
+  </div>
+  <p class="footer__fine mono">© <span id="year"></span> SHaRC · built by students who'd rather be writing Verilog</p>
+</footer>
+
+<script src="assets/js/main.js?v=2026-12-24" defer></script>
+</body>
+</html>
