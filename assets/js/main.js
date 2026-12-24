@@ -16,15 +16,29 @@
   window.addEventListener("scroll", onScrollNav, { passive: true });
   onScrollNav();
 
-  toggle.addEventListener("click", function () {
-    var open = links.classList.toggle("is-open");
+  // the phone menu; "menu-open" dims the page behind it and stops it scrolling
+  function setMenu(open) {
+    links.classList.toggle("is-open", open);
+    document.documentElement.classList.toggle("menu-open", open);
     toggle.setAttribute("aria-expanded", String(open));
-  });
+  }
+  toggle.addEventListener("click", function () { setMenu(!links.classList.contains("is-open")); });
   links.addEventListener("click", function (e) {
-    if (e.target.tagName === "A") {
-      links.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
+    if (e.target.tagName === "A") setMenu(false);
+  });
+  // a tap on the dimmed page lands on the nav itself
+  nav.addEventListener("click", function (e) {
+    if (e.target === nav) setMenu(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && links.classList.contains("is-open")) {
+      setMenu(false);
+      toggle.focus();
     }
+  });
+  // tabbing on past the last item closes it too, so focus is never behind it
+  nav.addEventListener("focusout", function (e) {
+    if (e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false);
   });
 
   /* ----- reveal on scroll ----- */

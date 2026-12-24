@@ -34,7 +34,7 @@
 * { box-sizing: border-box; }
 /* no scroll snapping: it fought free scrolling and pulled the page back up
    from the footer to the last section start */
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; color-scheme: dark; }
 body {
   margin: 0;
   background: var(--navy);
@@ -328,7 +328,7 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .mini:hover { text-decoration: none; transform: translateY(-4px); box-shadow: 0 14px 34px rgba(0,0,0,.4); }
 .mini__id { color: var(--pc, var(--lblue)); font-weight: 700; letter-spacing: .08em; font-size: .92rem; }
 .mini__what { font-weight: 600; line-height: 1.3; }
-.mini__meta { color: var(--muted); font-size: .74rem; margin-top: auto; padding-top: .5rem; }
+.mini__meta { color: var(--muted); font-size: .8rem; margin-top: auto; padding-top: .5rem; }
 
 /* projects page: a full-width project card with its layout renders alongside */
 .card--feature { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; margin-bottom: 1.4rem; }
@@ -387,26 +387,26 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .die::after { bottom: -9px; border-radius: 0 0 2px 2px; }
 .die h3 { margin: 0; }
 .die__pdk {
-  align-self: flex-start; font-size: .72rem; letter-spacing: .1em; margin-bottom: .5rem;
+  align-self: flex-start; font-size: .8rem; letter-spacing: .1em; margin-bottom: .5rem;
   color: var(--dc, var(--lblue)); border: 1px solid var(--dc, var(--lblue));
   border-radius: 99px; padding: .2em .8em; opacity: .9;
 }
 .die__sub { margin: 0; font-weight: 600; }
 .die__desc { margin: .35rem 0 .5rem; color: var(--muted); font-size: .95rem; flex: 1; }
-.die__meta { margin: 0; color: var(--muted); font-size: .74rem; }
+.die__meta { margin: 0; color: var(--muted); font-size: .8rem; }
 .die__links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 0; font-size: .82rem; }
 .die__links a { padding: .35rem 0; }
 /* the chip's own layout, edge to edge across the top of its card */
 .die__layout { margin: -1.5rem -1.5rem .9rem; overflow: hidden; border-radius: 13px 13px 0 0; background: #101014; border-bottom: 1px solid var(--line); }
 .die__layout a { display: block; }
 .die__layout img { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: contain; }
-.die__layout figcaption { padding: .1rem 1.5rem .6rem; font-size: .7rem; letter-spacing: .03em; color: var(--muted); }
-.fab__hint { display: none; color: var(--muted); font-size: .74rem; letter-spacing: .06em; margin-bottom: .2rem; }
+.die__layout figcaption { padding: .1rem 1.5rem .6rem; font-size: .8rem; letter-spacing: .03em; color: var(--muted); }
+.swipe__hint { display: none; color: var(--muted); font-size: .8rem; letter-spacing: .06em; margin-bottom: .2rem; }
 
 /* events */
 .card--event { position: relative; }
 .event__when {
-  display: inline-block; margin-bottom: .8rem; font-size: .74rem; letter-spacing: .08em;
+  display: inline-block; margin-bottom: .8rem; font-size: .8rem; letter-spacing: .08em;
   color: var(--orange); border: 1px solid rgba(254,162,58,.35); border-radius: 99px; padding: .25em .9em;
 }
 
@@ -423,7 +423,7 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .photo:hover img { transform: scale(1.04); }
 .photo figcaption {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 1.8rem .9rem .65rem;
-  font-size: .72rem; letter-spacing: .04em; color: #fff;
+  font-size: .8rem; letter-spacing: .02em; color: #fff;
   background: linear-gradient(transparent, rgba(5,8,15,.88));
 }
 
@@ -469,10 +469,8 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .road { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; border-bottom: 1px solid var(--line); }
 .road .photo { border: 0; border-radius: 0; }
 .road .photo img { aspect-ratio: 3 / 4; }
-.road .photo figcaption { font-size: .72rem; }
 .road--duo { grid-template-columns: repeat(2, 1fr); }
 .road--duo .photo img { aspect-ratio: 4 / 3; }
-.road--duo .photo figcaption { font-size: .72rem; }
 /* upcoming event: no photo yet, so it reads as an announcement */
 .card--soon { display: flex; align-items: center; border-style: dashed; border-color: rgba(254,162,58,.55); }
 .card--soon h3 { color: var(--orange); }
@@ -500,7 +498,7 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 }
 .latest__item:hover { text-decoration: none; transform: translateY(-3px); border-color: rgba(108,204,216,.45); }
 .latest__item span:last-child { color: var(--muted); font-size: .95rem; }
-.latest__when { color: var(--orange); font-size: .74rem; letter-spacing: .08em; }
+.latest__when { color: var(--orange); font-size: .8rem; letter-spacing: .08em; }
 
 .timeline__item--award { border-color: rgba(254,162,58,.5); }
 .timeline__item--award .timeline__badge { color: var(--orange); border-color: rgba(254,162,58,.5); background: rgba(254,162,58,.1); font-size: 1.6rem; }
@@ -559,7 +557,8 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .footer__brand strong { color: var(--white); }
 .footer__links { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; align-items: center; }
 .footer__links span { color: var(--muted); }
-.footer__fine { max-width: var(--maxw); margin: 2rem auto 0; color: var(--muted); font-size: .76rem; }
+.footer__fine { max-width: var(--maxw); margin: 2rem auto 0; color: var(--muted); font-size: .8rem; }
+.footer__fine a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* JS marks off-screen blocks idle so their looping animations stop costing frames */
 .is-idle .traces path, .is-idle .strip__track { animation-play-state: paused; }
@@ -636,19 +635,35 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   .nav__links .btn { margin-top: .8rem; padding-top: .6em; padding-bottom: .6em; }
   .nav__toggle { display: block; min-width: 44px; min-height: 44px; }
   .nav__motion { margin-left: auto; margin-right: .4rem; width: 44px; height: 44px; }
+  /* while the menu is open (main.js): the page behind is dimmed and doesn't
+     scroll, and a tap on the dimmed part closes the menu. The pointer cursor
+     is what makes iOS send taps from it. */
+  .menu-open { overflow: hidden; }
+  .menu-open .nav::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+    background: rgba(5,8,15,.7); cursor: pointer;
+  }
 }
 @media (max-width: 760px) {
   .stats { grid-template-columns: 1fr 1fr; }
   .timeline__item { grid-template-columns: 3.2rem 1fr; gap: .9rem; }
   .timeline__badge { width: 3.2rem; height: 3.2rem; font-size: 1rem; }
   .silicon__row, .latest { grid-template-columns: 1fr; }
-  /* six chip cards become one swipeable row, so the section is one card tall */
-  .fab {
+  /* phones: less air between sections and a shorter 3D runway, so the page is
+     fewer screens long */
+  .section { padding-top: 3.8rem; padding-bottom: 3.8rem; }
+  .section--award { padding-top: 2.4rem; padding-bottom: 1rem; }
+  .section--flush { padding-top: 1rem; }
+  .page-head { padding-top: 6.5rem; padding-bottom: 0; }
+  .section__head { margin-bottom: 1.8rem; }
+  .js .circuit__track::after { height: 100svh; }
+  /* chip and community cards become swipeable rows, each one card tall */
+  .swipe {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%;
     overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px 0 14px; gap: 1rem;
   }
-  .fab .die { scroll-snap-align: start; }
-  .fab__hint { display: block; }
+  .swipe > * { scroll-snap-align: start; }
+  .swipe__hint { display: block; }
   .minis { grid-template-columns: 1fr; grid-auto-rows: auto; gap: .7rem; }
   .mini { padding: .85rem 1.1rem .8rem; }
   .mini__meta { padding-top: .15rem; }
