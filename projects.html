@@ -22,11 +22,13 @@
 <meta property="og:image:alt" content="SHaRC: students who tape out real silicon. Sheffield Hardware and Reconfigurable Computing, University of Sheffield.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0F1A">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <!-- fonts are served from this site (assets/fonts), not from Google -->
 <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
-<link rel="stylesheet" href="assets/css/style.css?v=2027-01-03">
+<link rel="stylesheet" href="assets/css/style.css?v=2027-01-04">
 </head>
 <body>
 
@@ -37,7 +39,7 @@
     <img src="assets/brand/sharc-mark-lightblue.svg" alt="" width="40" height="42">
     <span>SHaRC</span>
   </a>
-  <nav class="nav__links" aria-label="Primary">
+  <nav class="nav__links" id="navLinks" aria-label="Primary">
     <a href="./#about">About</a>
     <a href="projects.html" aria-current="page">Projects</a>
     <a href="./#tapeouts">Tapeouts</a>
@@ -47,7 +49,7 @@
     <a href="./#contact">Contact</a>
     <a class="btn btn--small btn--accent" href="./#join">Join us</a>
   </nav>
-  <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+  <button class="nav__toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
     <span></span><span></span><span></span>
   </button>
 </header>
@@ -184,7 +186,7 @@
       </div>
     </div>
     <div class="flagship__links">
-      <a class="btn btn--ghost" href="https://github.com/Sheffield-Chip-Design-Team/Sheffield-TTX" target="_blank" rel="noopener">Source on GitHub →</a>
+      <a class="btn btn--ghost" href="https://github.com/Sheffield-Chip-Design-Team/TinyTapeStation" target="_blank" rel="noopener">Source on GitHub →</a>
       <a class="btn btn--ghost" href="https://github.com/Sheffield-Chip-Design-Team" target="_blank" rel="noopener">All our silicon →</a>
     </div>
   </div>
@@ -214,7 +216,7 @@
   <div class="reveal">
     <h2 class="subhead" id="library">The SHaRC silicon library</h2>
     <p class="library__sub">Open-source IP and tooling we build and maintain, free for anyone to use:</p>
-    <div class="partners library" aria-label="Open-source SHaRC repositories">
+    <div class="partners library" role="group" aria-label="Open-source SHaRC repositories">
       <a class="chipname" href="https://github.com/Sheffield-Chip-Design-Team/Coraltb" target="_blank" rel="noopener">CoralTB · EDA utilities</a>
       <a class="chipname" href="https://github.com/Sheffield-Chip-Design-Team/piolab" target="_blank" rel="noopener">PIOScope · IO engine framework</a>
       <a class="chipname" href="https://github.com/Sheffield-Chip-Design-Team/sharc-memory-lib" target="_blank" rel="noopener">memory IP library</a>
@@ -244,10 +246,12 @@
       Chipathon. <a href="#grouper">See the project ↑</a></p></div>
     </li>
     <li class="timeline__item reveal">
-      <span class="timeline__badge mono">10</span>
-      <div><h3>EPC Hammermen Prize: final 10</h3>
-      <p>Our entry reached the finals of the
-      <a href="https://epc.ac.uk/article/finalists-for-the-hammermen-david-k-harrison-student-prize-2025/" target="_blank" rel="noopener">EPC Hammermen David K Harrison Student Prize 2025</a>.</p></div>
+      <span class="timeline__badge mono">EPC</span>
+      <div><h3>EPC Hammermen Prize 2025: runner-up</h3>
+      <p>Our poster on the TinyTapeStation,
+      <a href="https://epc.ac.uk/uploads/2025/06/James-Ashie-Kotey-1-scaled.jpg" target="_blank" rel="noopener">"Let Them Make Chips: An Open-Source Revolution"</a>,
+      entered by James Ashie Kotey with SHaRC co-authors, was a longlisted runner-up in the
+      <a href="https://epc.ac.uk/article/finalists-for-the-hammermen-david-k-harrison-student-prize-2025/" target="_blank" rel="noopener">EPC Hammermen David K Harrison Student Prize</a>.</p></div>
     </li>
     <li class="timeline__item reveal">
       <span class="timeline__badge mono">RV</span>
@@ -260,9 +264,9 @@
     <li class="timeline__item reveal">
       <span class="timeline__badge mono">→</span>
       <div><h3>Macro placement algorithms, 2026</h3>
-      <p>Competing in the <a href="https://github.com/partcleda/macro-place-challenge-2026" target="_blank" rel="noopener">Partcl
-      &amp; Hudson River Trading macro placement challenge</a>, where chip design meets algorithms
-      and optimisation.</p></div>
+      <p>Entered the <a href="https://github.com/partcleda/macro-place-challenge-2026" target="_blank" rel="noopener">Partcl
+      &amp; Hudson River Trading macro placement challenge</a> as "Sharc #1" with Auction Placer, our own
+      placement algorithm. The organisers verified the entry.</p></div>
     </li>
   </ol>
 </section>
@@ -301,9 +305,10 @@
       <a href="https://tinytapeout.com" target="_blank" rel="noopener">Tiny Tapeout</a>
     </nav>
   </div>
-  <p class="footer__fine mono">© <span id="year">2026</span> SHaRC · built by students who'd rather be writing Verilog</p>
+  <p class="footer__fine mono">© <span id="year">2026</span> SHaRC · built by students who'd rather be writing Verilog ·
+  <a href="https://github.com/Sheffield-Chip-Design-Team/SHaRC#licence" target="_blank" rel="noopener">reuse this site with credit</a></p>
 </footer>
 
-<script src="assets/js/main.js?v=2027-01-03" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="assets/js/main.js?v=2027-01-04" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

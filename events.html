@@ -22,11 +22,13 @@
 <meta property="og:image:alt" content="SHaRC: students who tape out real silicon. Sheffield Hardware and Reconfigurable Computing, University of Sheffield.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0F1A">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <!-- fonts are served from this site (assets/fonts), not from Google -->
 <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
-<link rel="stylesheet" href="assets/css/style.css?v=2027-01-03">
+<link rel="stylesheet" href="assets/css/style.css?v=2027-01-04">
 </head>
 <body>
 
@@ -37,7 +39,7 @@
     <img src="assets/brand/sharc-mark-lightblue.svg" alt="" width="40" height="42">
     <span>SHaRC</span>
   </a>
-  <nav class="nav__links" aria-label="Primary">
+  <nav class="nav__links" id="navLinks" aria-label="Primary">
     <a href="./#about">About</a>
     <a href="projects.html">Projects</a>
     <a href="./#tapeouts">Tapeouts</a>
@@ -47,7 +49,7 @@
     <a href="./#contact">Contact</a>
     <a class="btn btn--small btn--accent" href="./#join">Join us</a>
   </nav>
-  <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+  <button class="nav__toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
     <span></span><span></span><span></span>
   </button>
 </header>
@@ -96,7 +98,7 @@
            alt="Three SHaRC members at their stand with a game demo, controllers and the SHaRC banner">
       <div class="card__body">
         <span class="event__when mono">24 Sep 2026 · Sheffield</span>
-        <h3>CCA fair</h3>
+        <h3>Co-Curricular Activities fair</h3>
         <p>Showing our chips and the TinyTapeStation to students from across the university.
         Come and find our stand at the next one.</p>
       </div>
@@ -107,7 +109,8 @@
       <div class="card__body">
         <span class="event__when mono">23 Sep 2026 · Sheffield</span>
         <h3>Semiconductor Skills Meet-Up</h3>
-        <p>Part of STEP, with UKESF and CHIMES-IKC: a panel from Arm, Phlux, SCI Semiconductor and
+        <p>Part of STEP, the UK's Semiconductor Skills, Talent and Education Programme run by UKESF, and
+        held with CHIMES-IKC: a panel from Arm, Phlux, SCI Semiconductor and
         EnSilica on skills and the future of chip design, then a packed evening of networking.</p>
       </div>
     </article>
@@ -140,7 +143,7 @@
         <span class="event__when mono">Coming up · 2027</span>
         <h3>Hardware hackathon with Lamb Labs and ICARUS</h3>
         <p>We're teaming up with Lamb Labs (YC S26) and Imperial's ICARUS for an MPU and ASIC hackathon
-        in the new year. Dates and sign-up are coming soon: follow us on
+        in 2027. Dates and sign-up are coming soon: follow us on
         <a href="https://www.linkedin.com/company/sharc-sheffield" target="_blank" rel="noopener">LinkedIn</a> or
         <a href="https://www.instagram.com/sharc_sheffield/" target="_blank" rel="noopener">Instagram</a> to hear first.</p>
       </div>
@@ -189,9 +192,10 @@
       <a href="https://tinytapeout.com" target="_blank" rel="noopener">Tiny Tapeout</a>
     </nav>
   </div>
-  <p class="footer__fine mono">© <span id="year">2026</span> SHaRC · built by students who'd rather be writing Verilog</p>
+  <p class="footer__fine mono">© <span id="year">2026</span> SHaRC · built by students who'd rather be writing Verilog ·
+  <a href="https://github.com/Sheffield-Chip-Design-Team/SHaRC#licence" target="_blank" rel="noopener">reuse this site with credit</a></p>
 </footer>
 
-<script src="assets/js/main.js?v=2027-01-03" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="assets/js/main.js?v=2027-01-04" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
