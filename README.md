@@ -23,7 +23,8 @@ assets/favicon.svg      tab icon; PNG copies for older browsers and iPhone home 
 assets/img/logos/       original high-res PNG logos
 assets/fonts/           Source Sans 3 and JetBrains Mono, hosted here (no Google Fonts)
 assets/img/projects/    chip layout renders, taken from the project repos
-assets/img/tapeouts/    layouts of the six tapeouts, from docs/layout/all_layers.png in each repo
+assets/img/tapeouts/    layouts of the seven tapeouts, from docs/layout/all_layers.png in each repo
+                        (Trouper: reports/trouper_top_taped_out.png)
 BRANDING.md             brand guidelines
 LICENSE                 copyright notice: all rights reserved; see "Copyright" below
 THIRD_PARTY.md          sources and licences of the cell layouts in the 3D model

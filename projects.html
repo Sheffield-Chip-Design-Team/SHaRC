@@ -10,7 +10,7 @@
 <meta name="description" content="Student chip design projects at the University of Sheffield: FPGA cryptography, RISC-V SoCs, a retro gaming ASIC, a LoRa chip and open-source silicon IP.">
 <link rel="canonical" href="https://sheffield-chip-design-team.github.io/SHaRC/projects.html">
 <meta property="og:title" content="Projects | SHaRC">
-<meta property="og:description" content="Eight student project teams, from first-year FPGA work to chips signed off for fabrication, plus our open-source silicon library.">
+<meta property="og:description" content="Eight student project teams, from first-year FPGA work to taped-out chips, plus our open-source silicon library.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sheffield-chip-design-team.github.io/SHaRC/projects.html">
 <meta property="og:site_name" content="SHaRC">
@@ -28,7 +28,7 @@
 <!-- fonts are served from this site (assets/fonts), not from Google -->
 <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
-<link rel="stylesheet" href="assets/css/style.css?v=2027-01-04">
+<link rel="stylesheet" href="assets/css/style.css?v=2027-01-05">
 </head>
 <body>
 
@@ -61,7 +61,7 @@
     <p class="kicker mono">// projects</p>
     <h1>Eight project teams. One mission: <span class="grad">ship hardware.</span></h1>
     <p class="section__lede">Every team is student-run and aimed at real hardware, from first-year FPGA
-    projects to chips signed off for fabrication. Most of the code is open on our
+    projects to taped-out chips. Most of the code is open on our
     <a href="https://github.com/Sheffield-Chip-Design-Team" target="_blank" rel="noopener">GitHub</a>.</p>
   </div>
 </section>
@@ -112,17 +112,17 @@
 
   <div class="building reveal">
     <h2 class="subhead" id="building">Now building · 2026–27</h2>
-    <p class="library__sub">The newest work on our GitHub, from signed-off layouts to early ideas:</p>
+    <p class="library__sub">The newest work on our GitHub, from taped-out chips to early ideas:</p>
   </div>
   <article class="card card--project card--feature reveal" id="grouper" style="--pc:#FEA23A">
     <div>
-      <header><span class="mono card__id">Grouper + Trouper</span><span class="card__count mono">9 members · signed off</span></header>
+      <header><span class="mono card__id">Grouper + Trouper</span><span class="card__count mono">9 members · Trouper taped out</span></header>
       <h3>A LoRa chip for the SSCS Chipathon</h3>
       <p><a href="https://github.com/Sheffield-Chip-Design-Team/chipathon-2026-grouper" target="_blank" rel="noopener">Grouper</a>
       is a Hazard3 RV32EMC SoC with JTAG debug, 8&nbsp;KiB SRAM, UART, SPI, QSPI and 20 GPIO.
       <a href="https://github.com/Sheffield-Chip-Design-Team/chipathon-2026-trouper" target="_blank" rel="noopener">Trouper</a>
       combines four LoRa receivers with maximal-ratio combining for a theoretical 6&nbsp;dB SNR gain,
-      built with industry engineers. Both layouts are signed off for fabrication.</p>
+      built with industry engineers. Trouper was taped out in December 2026, and Grouper is going through sign-off.</p>
       <footer class="mono">GF180MCU · RISC-V · DSP</footer>
     </div>
     <div class="renders">
@@ -133,9 +133,9 @@
         <figcaption class="mono">Grouper SoC layout</figcaption>
       </figure>
       <figure class="photo">
-        <a href="assets/img/projects/trouper-layout.webp?v=27" target="_blank" rel="noopener" aria-label="Open the Trouper layout render at full size">
-          <img src="assets/img/projects/trouper-layout-800.webp?v=27" width="800" height="524" loading="lazy" decoding="async"
-               alt="Layout render of the Trouper signal-processing chip: an L-shaped block of dense logic crossed by power rails"></a>
+        <a href="assets/img/tapeouts/trouper.webp" target="_blank" rel="noopener" aria-label="Open the Trouper layout render at full size">
+          <img src="assets/img/tapeouts/trouper-1200.webp" width="1200" height="795" loading="lazy" decoding="async"
+               alt="Layout of the taped-out Trouper signal-processing chip: dense logic crossed by a grid of vertical and horizontal power straps"></a>
         <figcaption class="mono">Trouper DSP layout</figcaption>
       </figure>
     </div>
@@ -241,9 +241,9 @@
       <p>Entered the IEEE Solid-State Circuits Society Chipathon with
       <a href="https://github.com/Sheffield-Chip-Design-Team/chipathon-2026-grouper" target="_blank" rel="noopener">"Grouper"</a> and
       <a href="https://github.com/Sheffield-Chip-Design-Team/chipathon-2026-trouper" target="_blank" rel="noopener">"Trouper"</a>:
-      a LoRa SoC and MIMO DSP engine designed with open-source tools on GF180MCU. Both layouts were
-      signed off for fabrication in December 2026, building on two SHaRC team entries in the 2025
-      Chipathon. <a href="#grouper">See the project ↑</a></p></div>
+      a LoRa SoC and MIMO DSP engine designed with open-source tools on GF180MCU. Trouper was
+      taped out in December 2026 and Grouper is going through sign-off, building on two SHaRC team
+      entries in the 2025 Chipathon. <a href="#grouper">See the project ↑</a></p></div>
     </li>
     <li class="timeline__item reveal">
       <span class="timeline__badge mono">EPC</span>
@@ -279,7 +279,7 @@
     <div class="hero__cta">
       <a class="btn btn--accent" href="./#join">Join SHaRC</a>
       <a class="btn btn--ghost" href="./#partners">Partner with us</a>
-      <a class="btn btn--ghost" href="./#tapeouts">See our six chips</a>
+      <a class="btn btn--ghost" href="./#tapeouts">See our seven chips</a>
     </div>
   </div>
 </section>
@@ -308,6 +308,6 @@
   <p class="footer__fine mono">© <span id="year">2026</span> SHaRC. All rights reserved · built by students who'd rather be writing Verilog</p>
 </footer>
 
-<script src="assets/js/main.js?v=2027-01-04" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="assets/js/main.js?v=2027-01-05" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
