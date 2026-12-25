@@ -501,16 +501,17 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .award__copy p:not(.kicker) { color: var(--muted); }
 .award__copy .btn { margin-top: .6rem; }
 
-/* latest: two smaller stories under the lead */
-.latest { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; }
+/* latest: four smaller, dated stories under the lead */
+.latest { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1rem; }
 .latest__item {
-  display: grid; gap: .15rem; color: var(--white);
+  display: grid; gap: .15rem; align-content: start; color: var(--white);
   background: var(--slate); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.3rem;
   transition: transform .22s ease, border-color .22s ease;
 }
 .latest__item:hover { text-decoration: none; transform: translateY(-3px); border-color: rgba(108,204,216,.45); }
 .latest__item span:last-child { color: var(--muted); font-size: .95rem; }
 .latest__when { color: var(--orange); font-size: .8rem; letter-spacing: .08em; }
+@media (max-width: 980px) { .latest { grid-template-columns: repeat(2, 1fr); } }
 
 .timeline__item--award { border-color: rgba(254,162,58,.5); }
 .timeline__item--award .timeline__badge { color: var(--orange); border-color: rgba(254,162,58,.5); background: rgba(254,162,58,.1); font-size: 1.6rem; }
