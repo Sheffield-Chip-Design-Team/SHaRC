@@ -401,6 +401,18 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .die__layout a { display: block; }
 .die__layout img { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: contain; }
 .die__layout figcaption { padding: .1rem 1.5rem .6rem; font-size: .8rem; letter-spacing: .03em; color: var(--muted); }
+/* a chip that isn't a Tiny Tapeout tile: a full-width card, layout beside the text */
+@media (min-width: 761px) {
+  .die--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr repeat(6, auto) 1fr; column-gap: 1.8rem; }
+  .die--wide > * { grid-column: 2; }
+  .die--wide > .die__pdk { grid-row: 2; justify-self: start; }
+  .die--wide > h3 { grid-row: 3; }
+  .die--wide > .die__sub { grid-row: 4; }
+  .die--wide > .die__desc { grid-row: 5; }
+  .die--wide > .die__meta { grid-row: 6; }
+  .die--wide > .die__links { grid-row: 7; }
+  .die--wide > .die__layout { grid-column: 1; grid-row: 1 / -1; margin: -1.5rem 0 -1.1rem -1.5rem; border-radius: 13px 0 0 15px; border-bottom: 0; border-right: 1px solid var(--line); }
+}
 .swipe__hint { display: none; color: var(--muted); font-size: .8rem; letter-spacing: .06em; margin-bottom: .2rem; }
 
 /* events */

@@ -10,7 +10,7 @@
 <meta name="description" content="SHaRC is the University of Sheffield's student-led chip design group. Students design, verify and tape out real chips, from first FPGA to working silicon.">
 <link rel="canonical" href="https://sheffield-chip-design-team.github.io/SHaRC/">
 <meta property="og:title" content="SHaRC | Sheffield Hardware and Reconfigurable Computing">
-<meta property="og:description" content="Students at the University of Sheffield who design, verify and tape out real silicon. Six chips taped out, first silicon back, and the UK's first Tiny Tapeout workshop. Join us or partner with us.">
+<meta property="og:description" content="Students at the University of Sheffield who design, verify and tape out real silicon. Seven chips taped out, first silicon back, and the UK's first Tiny Tapeout workshop. Join us or partner with us.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sheffield-chip-design-team.github.io/SHaRC/">
 <meta property="og:site_name" content="SHaRC">
@@ -50,7 +50,7 @@
 <!-- fonts are served from this site (assets/fonts), not from Google -->
 <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
-<link rel="stylesheet" href="assets/css/style.css?v=2027-01-04">
+<link rel="stylesheet" href="assets/css/style.css?v=2027-01-05">
 </head>
 <body>
 
@@ -196,8 +196,8 @@
   <div class="latest reveal">
     <a class="latest__item" href="projects.html#grouper">
       <span class="latest__when mono">Dec 2026</span>
-      <strong>Grouper and Trouper signed off for fabrication</strong>
-      <span>See the layouts of our SSCS Chipathon LoRa chip →</span>
+      <strong>Trouper taped out, Grouper in sign-off</strong>
+      <span>See the layouts of our SSCS Chipathon chips →</span>
     </a>
     <a class="latest__item" href="events.html">
       <span class="latest__when mono">9 Dec 2026</span>
@@ -274,7 +274,7 @@
     <a class="mini" href="projects.html#retrosoc" style="--pc:#FEA23A"><span class="mini__id mono">RetroSoC</span><span class="mini__what">The Apple IIe, rebuilt in silicon</span><span class="mini__meta mono">7 members</span></a>
     <a class="mini" href="projects.html#ripple" style="--pc:#7DA3E8"><span class="mini__id mono">Ripple</span><span class="mini__what">A RISC-V microcontroller SoC</span><span class="mini__meta mono">9 members</span></a>
     <a class="mini" href="projects.html#logisynth" style="--pc:#9ADBE8"><span class="mini__id mono">LogiSynth</span><span class="mini__what">FPGA audio synthesiser</span><span class="mini__meta mono">6 members</span></a>
-    <a class="mini" href="projects.html#grouper" style="--pc:#FEA23A"><span class="mini__id mono">Grouper + Trouper</span><span class="mini__what">A LoRa chip for the SSCS Chipathon</span><span class="mini__meta mono">9 members · signed off</span></a>
+    <a class="mini" href="projects.html#grouper" style="--pc:#FEA23A"><span class="mini__id mono">Grouper + Trouper</span><span class="mini__what">A LoRa chip for the SSCS Chipathon</span><span class="mini__meta mono">9 members · Trouper taped out</span></a>
     <a class="mini" href="projects.html#kraken" style="--pc:#6CCCD8"><span class="mini__id mono">Kraken</span><span class="mini__what">Programmable IO for the Jane Street ASIC challenge</span><span class="mini__meta mono">8 members · in progress</span></a>
     <a class="mini" href="projects.html#rv32u" style="--pc:#7DA3E8"><span class="mini__id mono">RV32u</span><span class="mini__what">Design and tape out your own CPU</span><span class="mini__meta mono">mini-project</span></a>
     <a class="mini" href="projects.html#doomsoc" style="--pc:#9ADBE8"><span class="mini__id mono">DOOM SoC</span><span class="mini__what">A chip built to run DOOM</span><span class="mini__meta mono">6 members · just started</span></a>
@@ -333,10 +333,11 @@
   </div>
   <div class="section__head reveal">
     <p class="kicker mono">// on real silicon</p>
-    <h2>Six designs. Two foundries. <span class="grad">Real chips.</span></h2>
-    <p class="section__lede">Every one of these was designed by students and taped out on a
-    multi-project wafer through <a href="https://tinytapeout.com" target="_blank" rel="noopener">Tiny Tapeout</a>,
-    on the open-source SkyWater SKY130 and GlobalFoundries GF180MCU process design kits.</p>
+    <h2>Seven designs. Two foundries. <span class="grad">Real chips.</span></h2>
+    <p class="section__lede">Six were designed by students and taped out on multi-project wafers through
+    <a href="https://tinytapeout.com" target="_blank" rel="noopener">Tiny Tapeout</a>. The seventh, Trouper, was
+    built with industry engineers for the IEEE SSCS Chipathon. All use the open-source SkyWater SKY130 or
+    GlobalFoundries GF180MCU process design kits.</p>
   </div>
 
   <div class="silicon reveal">
@@ -358,7 +359,7 @@
     </div>
   </div>
 
-  <p class="swipe__hint mono" aria-hidden="true">swipe for all six →</p>
+  <p class="swipe__hint mono" aria-hidden="true">swipe for all seven →</p>
   <div class="grid grid--3 fab swipe reveal">
 
     <article class="die" style="--dc:#FEA23A">
@@ -483,10 +484,31 @@
       </p>
     </article>
 
+    <article class="die die--wide" style="--dc:#6CCCD8">
+      <figure class="die__layout">
+        <a href="assets/img/tapeouts/trouper.webp" target="_blank" rel="noopener" aria-label="Open the Trouper layout at full size">
+          <img src="assets/img/tapeouts/trouper-1200.webp" width="1200" height="795" loading="lazy" decoding="async"
+               alt="Chip layout of Trouper: dense logic across the whole chip, crossed by a grid of vertical and horizontal power straps"></a>
+        <figcaption class="mono">1675 × 1110 µm</figcaption>
+      </figure>
+      <span class="die__pdk mono">GF180MCU</span>
+      <h3>Trouper</h3>
+      <p class="die__sub">LoRa signal-processing chip</p>
+      <p class="die__desc">Combines the signals from four LoRa receivers into one stronger stream, for a theoretical
+          6&nbsp;dB gain in signal quality. Our largest tapeout so far, built with industry engineers for the
+          IEEE SSCS Chipathon and taped out in December 2026.</p>
+      <p class="die__meta mono">SSCS Chipathon 2026 · 32 MHz · Verilog</p>
+      <p class="die__links mono">
+        <a href="https://github.com/Sheffield-Chip-Design-Team/chipathon-2026-trouper" target="_blank" rel="noopener" aria-label="Trouper repository on GitHub">repo →</a>
+        <a href="https://github.com/sscs-ose/sscs-chipathon-2026/issues/101" target="_blank" rel="noopener" aria-label="Trouper on the SSCS Chipathon project page">Chipathon →</a>
+        <a href="projects.html#grouper" aria-label="More about the Grouper and Trouper project">project →</a>
+      </p>
+    </article>
+
   </div>
   <p class="section__note reveal">
     One Tiny Tapeout tile is roughly 160 × 110 µm of silicon in SKY130, and 350 × 160 µm in GF180MCU.
-    Colours in the layouts: cells grey, local wiring teal, then metal 1 to 4 in light grey, orange,
+    Colours in the Tiny Tapeout layouts: cells grey, local wiring teal, then metal 1 to 4 in light grey, orange,
     red and purple. Small chip, real fab, full flow:
     RTL, verification, hardening, sign-off, manufacture.
   </p>
@@ -535,9 +557,9 @@
       TinyTapeStation running its game on real silicon weeks later. <a href="#tapeouts">See the chips ↑</a></p></div>
     </li>
     <li class="timeline__item reveal">
-      <span class="timeline__badge mono">6×</span>
-      <div><h3>Six designs taped out</h3>
-      <p>Student designs taped out across four Tiny Tapeout shuttles and two open
+      <span class="timeline__badge mono">7×</span>
+      <div><h3>Seven designs taped out</h3>
+      <p>Designs taped out across four Tiny Tapeout shuttles, the IEEE SSCS Chipathon and two open
       PDKs (SkyWater SKY130 and GlobalFoundries GF180MCU), establishing Sheffield as the leading UK
       student society for chip design. <a href="#tapeouts">See the silicon ↑</a></p></div>
     </li>
@@ -549,7 +571,7 @@
     </li>
   </ol>
   <p class="section__note reveal">
-    Plus two layouts signed off in the IEEE SSCS Chipathon, a runner-up place in the EPC Hammermen
+    Plus two entries in the 2026 IEEE SSCS Chipathon, a runner-up place in the EPC Hammermen
     Prize and more: <a href="projects.html#competitions">see our competitions →</a>
   </p>
   <div class="press reveal">
@@ -811,7 +833,7 @@
   <p class="footer__fine mono">© <span id="year">2026</span> SHaRC. All rights reserved · built by students who'd rather be writing Verilog</p>
 </footer>
 
-<script src="assets/js/circuit3d.js?v=2027-01-04" defer></script>
-<script src="assets/js/main.js?v=2027-01-04" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="assets/js/circuit3d.js?v=2027-01-05" defer></script>
+<script src="assets/js/main.js?v=2027-01-05" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
