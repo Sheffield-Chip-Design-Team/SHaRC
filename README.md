@@ -25,7 +25,7 @@ assets/fonts/           Source Sans 3 and JetBrains Mono, hosted here (no Google
 assets/img/projects/    chip layout renders, taken from the project repos
 assets/img/tapeouts/    layouts of the six tapeouts, from docs/layout/all_layers.png in each repo
 BRANDING.md             brand guidelines
-LICENSE                 CC BY 4.0; what it covers is under "Licence" below
+LICENSE                 copyright notice: all rights reserved; see "Copyright" below
 THIRD_PARTY.md          sources and licences of the cell layouts in the 3D model
 ```
 
@@ -57,27 +57,23 @@ python3 -m http.server 4173
 
 GitHub Pages builds from the `main` branch root. Merging a PR into `main` is a deploy.
 
-## Licence
+## Copyright
 
-You are welcome to use, share and adapt this site's text, diagrams, styles and code, for any
-purpose, under the [Creative Commons Attribution 4.0 International licence](LICENSE) (CC BY 4.0).
+© 2026 SHaRC (Sheffield Hardware and Reconfigurable Computing). All rights reserved. See
+[LICENSE](LICENSE).
 
-**You must credit us**, link to the licence and say if you changed anything. For example:
+This site's text, design, diagrams, styles and code may not be copied, adapted or redistributed
+without our written permission. You are welcome to link to the site and to quote short passages
+with credit. To ask for permission, message us on [LinkedIn](https://www.linkedin.com/company/sharc-sheffield) or
+[Instagram](https://www.instagram.com/sharc_sheffield/).
 
-> "[what you used]" by SHaRC, University of Sheffield
-> (https://sheffield-chip-design-team.github.io/SHaRC/), CC BY 4.0. Changes: [none, or what you changed].
+Some things here belong to others or have their own terms:
 
-**Please tell us you have used it.** Message us on
-[LinkedIn](https://www.linkedin.com/company/sharc-sheffield) or
-[Instagram](https://www.instagram.com/sharc_sheffield/), or
-[open an issue](https://github.com/Sheffield-Chip-Design-Team/SHaRC/issues). We love seeing where our
-work ends up. This is a request and not a condition of the licence.
+- the names and marks of the University of Sheffield and our partners belong to their owners
+- photographs (`assets/img/photos/`) show people who agreed to appear on this site only
+- the chip layout images (`assets/img/projects/`, `assets/img/tapeouts/`) come from our chip
+  repositories, which carry their own open-source licences
+- third-party material keeps its own licence: see [THIRD_PARTY.md](THIRD_PARTY.md)
 
-The licence does **not** cover:
-
-- the SHaRC name and logos (`assets/brand/`, `assets/img/logos/`, the icons and the social card), or
-  the names and marks of the University of Sheffield and our partners
-- photographs (`assets/img/photos/`), which show people who agreed to appear on this site only
-- the chip layout images (`assets/img/projects/`, `assets/img/tapeouts/`): see the licence in each
-  chip's own repository
-- third-party material, which keeps its own licence: see [THIRD_PARTY.md](THIRD_PARTY.md)
+Between 24 and 25 December 2026 this site was offered under CC BY 4.0. Copies made under that
+licence during that time keep it.
