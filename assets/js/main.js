@@ -86,48 +86,6 @@
     counters.forEach(function (el) { cio.observe(el); });
   }
 
-  /* ----- pause looping animations in blocks that are off-screen ----- */
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    var idle = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        entry.target.classList.toggle("is-idle", !entry.isIntersecting);
-      });
-    }, { rootMargin: "200px 0px" });
-    document.querySelectorAll(".hero, .section, .strip").forEach(function (el) { idle.observe(el); });
-  }
-
-  /* ----- photo strip: clone the set so the scroll loops seamlessly ----- */
-  var track = document.querySelector(".strip__track");
-  if (track && !reduceMotion) {
-    Array.prototype.slice.call(track.children).forEach(function (item) {
-      var clone = item.cloneNode(true);
-      // hidden from screen readers here, so the copy can keep its alt text;
-      // blanking it made Bing report nine images without a description
-      clone.setAttribute("aria-hidden", "true");
-      track.appendChild(clone);
-    });
-  }
-
-  /* ----- pause/play for looping animations (WCAG 2.2.2) -----
-     The button only exists on pages that have looping motion. The choice is
-     remembered, so it also holds on the next visit. */
-  var motion = document.getElementById("motionToggle");
-  if (motion) {
-    var root = document.documentElement;
-    var setPaused = function (paused) {
-      root.classList.toggle("motion-paused", paused);
-      motion.setAttribute("aria-pressed", String(paused));
-    };
-    var saved = false;
-    try { saved = window.localStorage.getItem("sharc-motion") === "paused"; } catch (e) { /* storage blocked */ }
-    setPaused(saved);
-    motion.addEventListener("click", function () {
-      var paused = !root.classList.contains("motion-paused");
-      setPaused(paused);
-      try { window.localStorage.setItem("sharc-motion", paused ? "paused" : "playing"); } catch (e) { /* storage blocked */ }
-    });
-  }
-
   /* ----- footer year ----- */
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
