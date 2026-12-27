@@ -328,15 +328,21 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 .die::before { top: -9px; border-radius: 2px 2px 0 0; }
 .die::after { bottom: -9px; border-radius: 0 0 2px 2px; }
 .die h3 { margin: 0; }
-.die__pdk {
-  align-self: flex-start; font-size: .78rem; font-weight: 700; letter-spacing: .14em; margin-bottom: .4rem;
-  color: var(--dc, var(--lblue));
+/* process on the left, where the chip is now on the right */
+.die__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .5rem; margin: 0 0 .4rem; font-size: .78rem; }
+.die__pdk { font-weight: 700; letter-spacing: .14em; color: var(--dc, var(--lblue)); }
+.die__status::before {
+  content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .55em;
+  border: 1.5px solid var(--sc, var(--muted)); border-radius: 50%; background: var(--sf, transparent);
 }
+.die__status--live { --sc: var(--lblue); --sf: var(--lblue); font-weight: 700; }
+.die__status--back { --sc: var(--orange); --sf: var(--orange); }
 .die__sub { margin: 0; font-weight: 600; }
 .die__desc { margin: .35rem 0 .5rem; color: var(--muted); font-size: .95rem; flex: 1; }
 .die__meta { margin: 0; color: var(--muted); font-size: .8rem; }
 .die__links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 0; font-size: .82rem; }
-.die__links a { padding: .35rem 0; }
+.die__links a { padding: .35rem 0; white-space: nowrap; }
+.die:not(.die--wide) .die__links { display: grid; grid-template-columns: auto 1fr; }
 /* the chip's own layout, edge to edge across the top of its card */
 .die__layout { margin: -1.5rem -1.5rem .9rem; overflow: hidden; border-radius: 11px 11px 0 0; background: #101014; border-bottom: 1px solid var(--rule); }
 .die__layout a { display: block; }
@@ -346,7 +352,7 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
 @media (min-width: 761px) {
   .die--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr repeat(6, auto) 1fr; column-gap: 1.8rem; }
   .die--wide > * { grid-column: 2; }
-  .die--wide > .die__pdk { grid-row: 2; justify-self: start; }
+  .die--wide > .die__top { grid-row: 2; }
   .die--wide > h3 { grid-row: 3; }
   .die--wide > .die__sub { grid-row: 4; }
   .die--wide > .die__desc { grid-row: 5; }
