@@ -567,6 +567,7 @@ code { font-family: var(--mono); font-size: .92em; color: var(--lblue); }
   .timeline__item, .project { grid-template-columns: 1fr; }
   .timeline__badge { padding-top: 0; }
   .project header { grid-row: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; padding-top: 0; }
+  .project__logo { flex: none; margin-right: calc(100% - 104px); } /* on its own line, above the name */
   .project__count { white-space: nowrap; }
   .project h3, .project__body { grid-column: 1; }
   .events { grid-template-columns: 1fr; gap: 2.8rem; }

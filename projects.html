@@ -28,7 +28,7 @@
 <!-- fonts are served from this site (assets/fonts), not from Google -->
 <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- bump ?v= on each release so browsers never pair new HTML with a cached old stylesheet -->
-<link rel="stylesheet" href="assets/css/style.css?v=2027-01-09">
+<link rel="stylesheet" href="assets/css/style.css?v=2027-01-10">
 </head>
 <body>
 
@@ -150,9 +150,20 @@
         <p>Kraken
         is a programmable IO engine headed for Tiny Tapeout on IHP's 130&nbsp;nm SG13CMOS5L process, our
         third open PDK. It's designed with
-        <a href="https://github.com/Sheffield-Chip-Design-Team/piolab" target="_blank" rel="noopener">PIOLab</a>, our own
-        framework for testing an IO instruction set against real serial protocols before any RTL is written.</p>
+        <a href="#piolab">PIOLab</a>, our own open-source toolkit.</p>
         <p class="mono project__tags">IHP SG13CMOS5L · PIO · architecture</p>
+      </div>
+    </article>
+    <article class="project reveal" id="piolab" style="--pc:#D99A6C">
+      <header><img class="project__logo" src="assets/brand/projects/piolab.svg" width="104" height="100" alt="PIOLab logo" loading="lazy" decoding="async"><span class="mono project__id">PIOLab</span><span class="mono project__count">open-source tool</span></header>
+      <h3>Test an IO instruction set before building the chip</h3>
+      <div class="project__body">
+        <p><a href="https://github.com/Sheffield-Chip-Design-Team/piolab" target="_blank" rel="noopener">PIOLab</a>
+        is a Python toolkit for designing programmable IO engines, like the PIO blocks in Raspberry Pi's RP2040.
+        Describe an instruction set in one file and it gives you an assembler, a pin-accurate simulator and a
+        debugger. You can then check it against UART, SPI and I²C devices, and estimate its chip area, before
+        writing any RTL.</p>
+        <p class="mono project__tags">Python · PIO · verification · Apache-2.0</p>
       </div>
     </article>
     <article class="project reveal" id="rv32u" style="--pc:#7DA3E8">
