@@ -30,6 +30,14 @@ The SHaRC mark is a **shark fin breaking a waterline that resolves into PCB trac
 - Don't redraw, stretch, or place the mark on low-contrast or busy backgrounds.
 - The fin always points **right** (forward). Never mirror it.
 
+### Project logos
+
+A project can have its own logo: one drawing placed over the SHaRC mark. The website uses the versions in `assets/brand/projects/`, made for dark backgrounds.
+
+- The SHaRC mark underneath never changes. A clear gap separates it from the drawing.
+- The mark and the name stay neutral: white on dark, navy on light. Only the drawing has colour, and each project has one.
+- A project named after a sea creature shows that creature. Any other project shows what it does.
+
 ## 2. Colour
 
 SHaRC's palette comes from the logo itself, anchored by a deep "silicon" navy. The violet is reserved as a bridge to University of Sheffield materials.
